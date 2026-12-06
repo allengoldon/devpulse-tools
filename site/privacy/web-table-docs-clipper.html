@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Web Table &amp; Docs Clipper Chrome Extension | DevPulse Tools</title>
+  <meta name="description" content="Official Chrome Web Store Privacy Policy for Web Table &amp; Docs Clipper by DevPulse Tools: active-tab-only local extraction, zero tracking, and zero external uploads.">
+  <link rel="canonical" href="https://allengoldon.github.io/devpulse-tools/privacy/web-table-docs-clipper.html">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">DP</span>
+        <span>DevPulse Tools</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../tools/ecommerce-margin-calculator.html">E-Com Margin</a>
+        <a href="../tools/table-json-markdown.html">Table Converter</a>
+        <a href="../tools/csv-quick-audit.html">CSV Audit</a>
+        <a href="../tools/cron-regex-lab.html">Cron &amp; Regex</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-trust">Chrome Web Store Official Privacy Policy</span>
+          <span class="badge badge-neutral">Effective Date: December 6, 2026</span>
+        </div>
+        <h1>Privacy Policy: Web Table &amp; Docs Clipper</h1>
+        <p class="hero-lead">
+          Published by <strong>DevPulse Tools</strong>. This policy explains how the
+          <strong>Web Table &amp; Docs Clipper</strong> Chrome extension operates and protects user privacy
+          under the Google Chrome Web Store User Data Policy.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container prose">
+        <div class="callout callout-trust" style="margin-bottom: 24px;">
+          <div>
+            <strong>Summary: Active-Tab Only · 100% Local Extraction · Zero Tracking · Zero Uploads</strong>
+            <p style="margin: 4px 0 0; font-size: 0.9rem;">
+              Web Table &amp; Docs Clipper inspects the current page <em>only</em> when you explicitly click the
+              extension to clip a table or documentation block, converts it locally to Markdown, CSV, or JSON,
+              and copies the result straight to your clipboard.
+            </p>
+          </div>
+        </div>
+
+        <h2>1. Data We Collect</h2>
+        <p>
+          <strong>None.</strong> Web Table &amp; Docs Clipper does not collect, record, log, transmit, sell,
+          or share page content, URLs, browsing history, clipboard contents, personally identifiable information
+          (PII), or telemetry with any external server or third party.
+        </p>
+
+        <h2>2. 100% Local Processing on Explicit User Action</h2>
+        <p>
+          The extension remains completely dormant until you actively click the toolbar icon or trigger a clip
+          command. All DOM table parsing, Markdown/CSV/JSON serialization, and clipboard copying take place
+          entirely inside your local Chrome browser. Clipped text never leaves your device.
+        </p>
+
+        <h2>3. Minimal Permissions Justification</h2>
+        <p>
+          Web Table &amp; Docs Clipper requests strictly the four minimal Manifest V3 permissions required to
+          deliver on-demand local table and document clipping:
+        </p>
+        <div class="table-wrap" style="margin: 14px 0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Permission</th>
+                <th>Exact Purpose</th>
+                <th>External Transmission</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>activeTab</code></td>
+                <td>Grants temporary, user-invoked read access strictly to the currently active tab at the moment you click the extension icon — avoiding broad persistent host permissions across websites.</td>
+                <td>Never transmitted</td>
+              </tr>
+              <tr>
+                <td><code>scripting</code></td>
+                <td>Injects the bundled local extraction script into the user-activated tab to locate HTML tables or selected documentation blocks and convert them into Markdown, CSV, or JSON locally.</td>
+                <td>Never transmitted</td>
+              </tr>
+              <tr>
+                <td><code>storage</code></td>
+                <td>Stores local-only formatting preferences (such as preferred output format, Markdown column alignment, and theme) in <code>chrome.storage.local</code> on your device.</td>
+                <td>Never transmitted</td>
+              </tr>
+              <tr>
+                <td><code>clipboardWrite</code></td>
+                <td>Copies the locally converted Markdown, CSV, or JSON output directly to your system clipboard when you click Copy or Clip. The extension never reads your clipboard.</td>
+                <td>Never transmitted</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. Third-Party Services, Analytics &amp; Remote Code</h2>
+        <ul>
+          <li><strong>Zero Tracking:</strong> No analytics scripts, crash reporters, cookies, or tracking beacons.</li>
+          <li><strong>Zero Backend Infrastructure:</strong> No remote API calls are made during clipping or formatting.</li>
+          <li><strong>Manifest V3 Integrity:</strong> All JavaScript and CSS assets are packaged locally inside the extension bundle; zero remotely hosted code is loaded or executed.</li>
+        </ul>
+
+        <h2>5. Google Chrome Web Store Limited Use Compliance</h2>
+        <p>
+          Web Table &amp; Docs Clipper complies fully with the <strong>Chrome Web Store User Data Policy</strong>,
+          including the <strong>Limited Use</strong> requirements. Page content accessed transiently via
+          <code>activeTab</code> is used solely to fulfill the user's immediate local clip-and-format request and
+          is never stored remotely, transferred to third parties, used for personalized advertising, or used to
+          train AI/ML models.
+        </p>
+
+        <h2>6. Data Retention &amp; Deletion</h2>
+        <p>
+          No user content or browsing data is retained on any server. Local extension preferences stored in
+          <code>chrome.storage.local</code> remain strictly on your device and are removed immediately if you
+          clear extension storage or uninstall the extension.
+        </p>
+
+        <h2>7. Policy Updates</h2>
+        <p>
+          Any future updates to this privacy policy will be published on this page with a revised Effective Date.
+        </p>
+
+        <h2>8. Contact &amp; Support</h2>
+        <p>
+          For privacy inquiries, bug reports, or support regarding <strong>Web Table &amp; Docs Clipper</strong>,
+          please reach out via our public GitHub Issues tracker:
+        </p>
+        <p>
+          <a class="btn btn-sm" href="https://github.com/allengoldon/devpulse-tools/issues" target="_blank" rel="noopener noreferrer">DevPulse Tools Support (GitHub Issues)</a>
+          <a class="btn btn-ghost btn-sm" href="../tools/table-json-markdown.html">Try Web Table Converter</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>&copy; 2026 DevPulse Tools · <a href="../index.html">Back to Tools Hub</a></span>
+        <span><a href="./local-csv-invoice-auditor.html">Local CSV &amp; Invoice Auditor Privacy Policy</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cross-Border E-Commerce Landed Cost, Margin &amp; VAT/Tariff Calculator — DevPulse Tools</title>
+  <meta name="description" content="Free 100% in-browser cross-border e-commerce margin calculator with US Amazon FBA, EU Germany 19% VAT, UK 20% VAT, Japan 10% consumption tax, and Shopify presets in EN, JA, and DE.">
+  <link rel="canonical" href="https://allengoldon.github.io/devpulse-tools/tools/ecommerce-margin-calculator.html">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">DP</span>
+        <span>DevPulse Tools</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a class="active" href="./ecommerce-margin-calculator.html">E-Com Margin</a>
+        <a href="./table-json-markdown.html">Table Converter</a>
+        <a href="./csv-quick-audit.html">CSV Audit</a>
+        <a href="./cron-regex-lab.html">Cron &amp; Regex</a>
+      </nav>
+      <div class="header-actions">
+        <div class="pill-group" role="group" aria-label="Language switcher">
+          <button class="pill-btn active" type="button" data-lang="en">EN</button>
+          <button class="pill-btn" type="button" data-lang="ja">日本語</button>
+          <button class="pill-btn" type="button" data-lang="de">Deutsch</button>
+        </div>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-trust" data-i18n="badgeLocal">100% In-Browser · Zero Upload</span>
+          <span class="badge badge-accent" data-i18n="badgeMode">Trilingual EN / JA / DE</span>
+        </div>
+        <h1 data-i18n="heroTitle">Cross-Border E-Commerce Landed Cost, Margin &amp; VAT/Tariff Calculator</h1>
+        <p class="hero-lead" data-i18n="heroLead">
+          Model international landed cost, customs duties, VAT or consumption tax, marketplace fees, ad ACOS,
+          return reserves, net margin, ROI, and break-even ROAS in real time.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="panel" style="margin-bottom: 20px;">
+          <div class="panel-header" style="margin-bottom: 12px;">
+            <h2 data-i18n="presetHeading">Market Presets</h2>
+            <button id="btn-reset-preset" class="btn btn-sm" type="button" data-i18n="resetPreset">Reset Preset</button>
+          </div>
+          <div class="pill-group">
+            <button class="pill-btn active" type="button" data-preset="us_fba" data-i18n="preset_us_fba">US Amazon FBA</button>
+            <button class="pill-btn" type="button" data-preset="eu_de" data-i18n="preset_eu_de">EU Germany (VAT 19%)</button>
+            <button class="pill-btn" type="button" data-preset="uk_vat" data-i18n="preset_uk_vat">UK (VAT 20%)</button>
+            <button class="pill-btn" type="button" data-preset="jp_tax" data-i18n="preset_jp_tax">Japan (Tax 10%)</button>
+            <button class="pill-btn" type="button" data-preset="shopify_direct" data-i18n="preset_shopify_direct">Shopify Direct</button>
+          </div>
+        </div>
+
+        <div class="workbench">
+          <form id="ecom-form" class="panel" onsubmit="return false;">
+            <div class="panel-header">
+              <h2 data-i18n="inputsHeading">Unit Economics Inputs</h2>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="in-currency" data-i18n="lblCurrency">Currency Symbol</label>
+                <select id="in-currency">
+                  <option value="$">USD ($)</option>
+                  <option value="€">EUR (€)</option>
+                  <option value="£">GBP (£)</option>
+                  <option value="¥">JPY (¥)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="in-tax-mode" data-i18n="lblTaxMode">Tax Pricing Mode</label>
+                <select id="in-tax-mode">
+                  <option value="exclusive" data-i18n="optTaxExclusive">Tax-Exclusive Price (US / DTC)</option>
+                  <option value="inclusive" data-i18n="optTaxInclusive">Tax-Inclusive Price (EU / UK / JP)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="in-duty-basis" data-i18n="lblDutyBasis">Customs Duty Basis</label>
+                <select id="in-duty-basis">
+                  <option value="fob" data-i18n="optDutyFob">FOB (Unit Cost Only)</option>
+                  <option value="cif" data-i18n="optDutyCif">CIF (Unit Cost + Freight)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="in-selling-price" data-i18n="lblSellingPrice">Selling Price / Unit</label>
+                <input id="in-selling-price" type="number" min="0" step="0.01" value="39.99">
+              </div>
+
+              <div class="field">
+                <label for="in-unit-cost" data-i18n="lblUnitCost">Product Cost (EXW/FOB)</label>
+                <input id="in-unit-cost" type="number" min="0" step="0.01" value="9.50">
+              </div>
+
+              <div class="field">
+                <label for="in-freight" data-i18n="lblInboundFreight">Inbound Freight / Unit</label>
+                <input id="in-freight" type="number" min="0" step="0.01" value="2.50">
+              </div>
+
+              <div class="field">
+                <label for="in-tariff" data-i18n="lblTariffPct">Import Tariff (%)</label>
+                <input id="in-tariff" type="number" min="0" max="200" step="0.1" value="7.5">
+              </div>
+
+              <div class="field">
+                <label for="in-vat" data-i18n="lblVatPct">VAT / Consumption Tax (%)</label>
+                <input id="in-vat" type="number" min="0" max="50" step="0.1" value="0">
+              </div>
+
+              <div class="field">
+                <label for="in-platform-fee" data-i18n="lblPlatformFeePct">Platform / Payment Fee (%)</label>
+                <input id="in-platform-fee" type="number" min="0" max="100" step="0.1" value="15">
+              </div>
+
+              <div class="field">
+                <label for="in-fulfillment" data-i18n="lblFulfillmentFee">Fulfillment / Pick &amp; Pack / Unit</label>
+                <input id="in-fulfillment" type="number" min="0" step="0.01" value="5.40">
+              </div>
+
+              <div class="field">
+                <label for="in-acos" data-i18n="lblAcosPct">Ad Spend ACOS (%)</label>
+                <input id="in-acos" type="number" min="0" max="200" step="0.1" value="18">
+              </div>
+
+              <div class="field">
+                <label for="in-return-rate" data-i18n="lblReturnRatePct">Return / Refund Rate (%)</label>
+                <input id="in-return-rate" type="number" min="0" max="100" step="0.1" value="4">
+              </div>
+            </div>
+          </form>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2 data-i18n="resultsHeading">Live Profitability &amp; Tax Breakdown</h2>
+              <button id="btn-export-csv" class="btn btn-primary btn-sm" type="button" data-i18n="exportCsv">Export CSV Sheet</button>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpiLandedCost">Landed Cost / Unit</div>
+                <div id="kpi-landed" class="kpi-value">$0.00</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpiVatTax">VAT / Tax Remitted</div>
+                <div id="kpi-vat" class="kpi-value">$0.00</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpiNetProfit">Net Profit / Unit</div>
+                <div id="kpi-profit" class="kpi-value">$0.00</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpiNetMargin">Net Margin (%)</div>
+                <div id="kpi-margin" class="kpi-value">0.00%</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpiRoi">Inventory ROI (%)</div>
+                <div id="kpi-roi" class="kpi-value">0.00%</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpiBeRoas">Break-Even ROAS</div>
+                <div id="kpi-roas" class="kpi-value">0.00x</div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="tblLineItem">Line Item</th>
+                    <th data-i18n="tblFormula">Basis / Formula</th>
+                    <th class="num" data-i18n="tblAmount">Per Unit</th>
+                    <th class="num" data-i18n="tblShare">% of Net Rev</th>
+                  </tr>
+                </thead>
+                <tbody id="breakdown-tbody"></tbody>
+              </table>
+            </div>
+
+            <div id="calc-status" class="status-bar" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!--
+          RESERVED PARTNER DISCLOSURE SLOT (AFFILIATE PLACEHOLDER)
+          When verified affiliate / partner programs are approved (e.g., cross-border storefronts,
+          VAT filing platforms, or 3PL fulfillment tools), insert a clearly labeled
+          "Recommended Tools (Partner Disclosure)" card block here with FTC/EU-compliant
+          rel="sponsored noopener noreferrer" links. Do not add placeholder or unverified URLs.
+        -->
+
+        <div class="callout" style="margin-top: 22px;">
+          <div>
+            <strong>Auditing exported marketplace settlement CSVs?</strong>
+            <div class="field-hint">Check payout files locally for duplicates, missing rows, and negative/outlier charges.</div>
+          </div>
+          <a class="btn btn-sm" href="./csv-quick-audit.html">Open Local CSV Auditor</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>&copy; 2026 DevPulse Tools · <a href="../index.html">Back to Tools Hub</a></span>
+        <span>
+          <a href="../privacy/local-csv-invoice-auditor.html">CSV Auditor Privacy</a> ·
+          <a href="../privacy/web-table-docs-clipper.html">Table Clipper Privacy</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/ecommerce-calc.js"></script>
+</body>
+</html>

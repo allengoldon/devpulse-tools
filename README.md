@@ -1,0 +1,35 @@
+# DevPulse Tools
+
+**100% In-Browser Privacy-First Utility Suite & Chrome Web Store Privacy Hub**
+
+DevPulse Tools is a zero-upload, zero-tracker, zero-CDN static web suite designed for GitHub Pages (`https://allengoldon.github.io/devpulse-tools/`) and Cloudflare Pages deployment at `$0` hosting cost.
+
+## Included Static Pages
+
+- `site/index.html` — Hub homepage linking all 4 browser utilities, 2 published Apify Store actors (`api-changelog-breaking-monitor`, `rd-topic-radar-mcp`), and 2 upcoming Manifest V3 Chrome extensions.
+- `site/tools/ecommerce-margin-calculator.html` — Cross-Border E-Commerce Landed Cost, Margin & VAT/Tariff Calculator with live **EN / JA / DE** UI switching, real market presets (US Amazon FBA, EU Germany 19% VAT, UK 20% VAT, Japan 10% Consumption Tax, Shopify Direct), Break-Even ROAS, and one-click CSV export.
+- `site/tools/table-json-markdown.html` — Bidirectional CSV, TSV, JSON, and GitHub-Flavored Markdown table converter & formatter.
+- `site/tools/csv-quick-audit.html` — Local CSV & invoice anomaly detector (duplicate rows, missing fields, column mismatches, negative amounts, statistical outliers) with one-click cleaned CSV export.
+- `site/tools/cron-regex-lab.html` — 5-field POSIX Cron schedule explainer with next 5 execution timestamps and live ECMAScript regex matcher with capture group inspection.
+- `site/privacy/local-csv-invoice-auditor.html` — Official Chrome Web Store privacy policy for **Local CSV & Invoice Auditor**.
+- `site/privacy/web-table-docs-clipper.html` — Official Chrome Web Store privacy policy for **Web Table & Docs Clipper**.
+
+## Privacy & Architecture Principles
+
+- **100% Client-Side Execution:** Every calculation, parser, and audit runs locally in the browser; zero user input leaves the device.
+- **Zero External Scripts or CDNs:** Pure local CSS and vanilla JavaScript with system font stacks and zero analytics/tracking tags.
+- **Relative Path Portability:** All internal links use relative `./` and `../` paths so the `site/` root works seamlessly at both domain roots and GitHub Pages subpaths (`/devpulse-tools/`).
+
+## Local Preview
+
+```bash
+python3 -m http.server 8080 --directory site
+```
+
+## Automated Verification
+
+```bash
+python3 -B -m unittest discover -s tests -v
+```
+
+The test suite verifies file presence, relative link integrity (zero 404s and zero root-absolute links), zero external CDN/tracking references, valid `sitemap.xml` / `robots.txt`, Chrome privacy policy disclosures, and executes all JavaScript engines directly via macOS JavaScriptCore (`jsc`).
