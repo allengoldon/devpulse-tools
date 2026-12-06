@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local CSV &amp; Invoice Quick Auditor — DevPulse Tools</title>
+  <meta name="description" content="Audit CSV invoices and spreadsheets 100% locally in your browser. Detect duplicate rows, missing fields, malformed columns, negative amounts, and outliers, then download a cleaned CSV.">
+  <link rel="canonical" href="https://allengoldon.github.io/devpulse-tools/tools/csv-quick-audit.html">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">DP</span>
+        <span>DevPulse Tools</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="./ecommerce-margin-calculator.html">E-Com Margin</a>
+        <a href="./table-json-markdown.html">Table Converter</a>
+        <a class="active" href="./csv-quick-audit.html">CSV Audit</a>
+        <a href="./cron-regex-lab.html">Cron &amp; Regex</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-trust">100% In-Browser · Zero Upload</span>
+          <span class="badge badge-accent">Invoice &amp; Ledger QA</span>
+        </div>
+        <h1>Local CSV &amp; Invoice Quick Auditor</h1>
+        <p class="hero-lead">
+          Inspect invoice batches, payout sheets, and CSV exports privately on your own device.
+          Catch duplicate rows, missing cells, column-count shifts, negative amounts, and outlier spikes in seconds.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="panel" style="margin-bottom: 18px;">
+          <div class="panel-header">
+            <h2>1. Load or Paste CSV Data</h2>
+            <div class="pill-group">
+              <button id="btn-load-sample" class="btn btn-sm" type="button">Load Sample Invoice CSV</button>
+              <button id="btn-clear-csv" class="btn btn-sm" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div id="csv-dropzone" class="dropzone" role="button" tabindex="0" aria-label="Drop a local CSV file or click to browse">
+            <strong>Drop a local <code>.csv</code> file here or click to choose from disk</strong>
+            <div class="field-hint">Processed strictly in memory via FileReader API — zero bytes leave your browser.</div>
+            <input id="csv-file-input" type="file" accept=".csv,.txt,text/csv" style="display: none;">
+          </div>
+
+          <div style="margin-top: 14px;">
+            <textarea id="audit-input" class="code-area" spellcheck="false" aria-label="CSV input text"></textarea>
+          </div>
+
+          <div class="form-grid" style="margin-top: 14px; align-items: end;">
+            <div class="field">
+              <label for="audit-threshold">Optional Max Amount Alert Threshold</label>
+              <input id="audit-threshold" type="number" min="0" step="0.01" placeholder="Auto (Tukey 3x IQR / 5x median)">
+              <span class="field-hint">Leave blank for automatic statistical outlier detection.</span>
+            </div>
+            <div class="checkbox-row">
+              <label class="checkbox-label"><input id="clean-dups" type="checkbox" checked> Remove duplicates</label>
+              <label class="checkbox-label"><input id="clean-trim" type="checkbox" checked> Trim whitespace</label>
+              <label class="checkbox-label"><input id="clean-cols" type="checkbox" checked> Normalize column count</label>
+            </div>
+            <div>
+              <button id="btn-download-clean" class="btn btn-primary" type="button">Download Cleaned CSV</button>
+            </div>
+          </div>
+          <div id="audit-status" class="status-bar" aria-live="polite"></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Data Rows</div>
+            <div id="stat-rows" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Duplicate Rows</div>
+            <div id="stat-dups" class="kpi-value kpi-warning">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Missing Fields</div>
+            <div id="stat-missing" class="kpi-value kpi-warning">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Column Mismatches</div>
+            <div id="stat-mismatch" class="kpi-value kpi-negative">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Negative / Outliers</div>
+            <div id="stat-anomalies" class="kpi-value kpi-negative">0</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>2. Audit Findings Report</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Severity</th>
+                  <th>Line</th>
+                  <th>Column</th>
+                  <th>Detected Value</th>
+                  <th>Explanation</th>
+                </tr>
+              </thead>
+              <tbody id="findings-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout callout-info" style="margin-top: 22px;">
+          <div>
+            <strong>Need side-panel CSV &amp; invoice auditing inside Chrome?</strong>
+            <div class="field-hint">
+              Our upcoming <strong>Local CSV &amp; Invoice Auditor</strong> Chrome extension adds batch profiles,
+              custom invoice schema rules, and offline side-panel workflows with zero server uploads.
+            </div>
+          </div>
+          <div class="pill-group">
+            <a class="btn btn-sm" href="../index.html#extensions">Extension Overview</a>
+            <a class="btn btn-ghost btn-sm" href="../privacy/local-csv-invoice-auditor.html">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>&copy; 2026 DevPulse Tools · <a href="../index.html">Back to Tools Hub</a></span>
+        <span>
+          <a href="../privacy/local-csv-invoice-auditor.html">CSV Auditor Privacy</a> ·
+          <a href="../privacy/web-table-docs-clipper.html">Table Clipper Privacy</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/csv-audit.js"></script>
+</body>
+</html>

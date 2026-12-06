@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevPulse Tools — 100% In-Browser Privacy-First Utility Suite</title>
+  <meta name="description" content="Zero-upload browser utilities for cross-border e-commerce margin &amp; VAT modeling, CSV/JSON/Markdown conversion, local invoice CSV auditing, and Cron/Regex debugging.">
+  <link rel="canonical" href="https://allengoldon.github.io/devpulse-tools/">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">DP</span>
+        <span>DevPulse Tools</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="active" href="./index.html">Home</a>
+        <a href="./tools/ecommerce-margin-calculator.html">E-Com Margin</a>
+        <a href="./tools/table-json-markdown.html">Table Converter</a>
+        <a href="./tools/csv-quick-audit.html">CSV Audit</a>
+        <a href="./tools/cron-regex-lab.html">Cron &amp; Regex</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-trust">100% In-Browser · Zero Upload</span>
+          <span class="badge badge-neutral">No Analytics · No External CDN</span>
+        </div>
+        <h1>Fast, Local-First Utilities for Commerce, Data &amp; Engineering</h1>
+        <p class="hero-lead">
+          Every calculator, parser, and auditor on DevPulse Tools runs strictly inside your browser tab.
+          Sensitive invoices, cost sheets, tables, and expressions never leave your device.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="./tools/ecommerce-margin-calculator.html">Launch Margin Calculator</a>
+          <a class="btn" href="./tools/csv-quick-audit.html">Audit a CSV Locally</a>
+          <a class="btn" href="#tools">Explore All Tools</a>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <strong>Zero Server Uploads</strong>
+            All computation executes client-side with pure local JavaScript.
+          </div>
+          <div class="trust-item">
+            <strong>Zero Third-Party Trackers</strong>
+            No analytics scripts, no ad pixels, no external font requests.
+          </div>
+          <div class="trust-item">
+            <strong>Instant Export</strong>
+            Download clean CSVs, Markdown tables, and JSON with one click.
+          </div>
+          <div class="trust-item">
+            <strong>Open &amp; Auditable</strong>
+            Lightweight static HTML/CSS/JS with transparent Chrome privacy policies.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Browser Utility Suite</h2>
+            <p>Four focused tools designed for daily workflows — instant load, offline-ready logic.</p>
+          </div>
+          <span class="badge badge-trust">All 4 Tools · 100% Client-Side</span>
+        </div>
+
+        <div class="grid-2">
+          <article class="card card-interactive">
+            <div class="card-top">
+              <span class="badge badge-accent">EN · JA · DE</span>
+              <span class="badge badge-trust">Zero Upload</span>
+            </div>
+            <h3>Cross-Border E-Commerce Margin &amp; VAT Calculator</h3>
+            <p>
+              Model landed cost, import tariffs, VAT or Japanese consumption tax, marketplace fees, ACOS,
+              return reserves, net margin, ROI, and break-even ROAS with one-click CSV export.
+            </p>
+            <ul class="feature-list">
+              <li>Real presets: US Amazon FBA, EU Germany 19% VAT, UK 20% VAT, Japan 10% Tax, Shopify Direct</li>
+              <li>Real-time trilingual interface switch and Excel-compatible CSV breakdown</li>
+            </ul>
+            <div class="card-footer">
+              <a class="btn btn-primary btn-sm" href="./tools/ecommerce-margin-calculator.html">Open Calculator</a>
+              <span class="field-hint">Unit economics &amp; tax</span>
+            </div>
+          </article>
+
+          <article class="card card-interactive">
+            <div class="card-top">
+              <span class="badge badge-accent">CSV · TSV · JSON · GFM</span>
+              <span class="badge badge-trust">Zero Upload</span>
+            </div>
+            <h3>Table / JSON / Markdown Converter</h3>
+            <p>
+              Convert cleanly between CSV, TSV, JSON arrays, and GitHub-Flavored Markdown tables with
+              quoted-field parsing, alignment formatting, transpose mode, and instant copy.
+            </p>
+            <ul class="feature-list">
+              <li>RFC 4180 CSV/TSV parser with multiline and escaped-quote support</li>
+              <li>Pairs directly with the upcoming Web Table &amp; Docs Clipper Chrome extension</li>
+            </ul>
+            <div class="card-footer">
+              <a class="btn btn-primary btn-sm" href="./tools/table-json-markdown.html">Open Converter</a>
+              <span class="field-hint">Bidirectional formatting</span>
+            </div>
+          </article>
+
+          <article class="card card-interactive">
+            <div class="card-top">
+              <span class="badge badge-accent">Invoices &amp; Ledgers</span>
+              <span class="badge badge-trust">Zero Upload</span>
+            </div>
+            <h3>Local CSV &amp; Invoice Quick Auditor</h3>
+            <p>
+              Drop or paste a CSV spreadsheet to catch duplicate rows, missing fields, column-count shifts,
+              negative amounts, and statistical outliers — then download a cleaned CSV immediately.
+            </p>
+            <ul class="feature-list">
+              <li>Automatic numeric/currency column inspection with Tukey outlier checks</li>
+              <li>Pairs directly with the upcoming Local CSV &amp; Invoice Auditor Chrome extension</li>
+            </ul>
+            <div class="card-footer">
+              <a class="btn btn-primary btn-sm" href="./tools/csv-quick-audit.html">Open Auditor</a>
+              <span class="field-hint">Private spreadsheet QA</span>
+            </div>
+          </article>
+
+          <article class="card card-interactive">
+            <div class="card-top">
+              <span class="badge badge-accent">DevOps &amp; Parsing</span>
+              <span class="badge badge-trust">Zero Upload</span>
+            </div>
+            <h3>Cron &amp; Regex Lab</h3>
+            <p>
+              Translate 5-field POSIX cron schedules into clear English with the next 5 execution timestamps,
+              and test regular expressions with live match highlighting and capture group inspection.
+            </p>
+            <ul class="feature-list">
+              <li>Supports ranges, steps, lists, named months/weekdays, and UTC/local preview</li>
+              <li>Safe zero-length match handling and named capture group breakdown</li>
+            </ul>
+            <div class="card-footer">
+              <a class="btn btn-primary btn-sm" href="./tools/cron-regex-lab.html">Open Lab</a>
+              <span class="field-hint">Schedules &amp; patterns</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="apify" class="section section-tight">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Published Apify Store Automation Tools</h2>
+            <p>Production cloud actors &amp; MCP servers published by DevPulse Labs for developer workflows.</p>
+          </div>
+          <span class="badge badge-success">Live on Apify Store</span>
+        </div>
+
+        <div class="grid-2">
+          <article class="card card-interactive">
+            <div class="card-top">
+              <span class="badge badge-success">Live Actor</span>
+              <span class="badge badge-neutral">API Governance</span>
+            </div>
+            <h3>API Changelog &amp; Breaking Change Monitor</h3>
+            <p>
+              Track public API release notes, SDK changelogs, and documentation diffs automatically to surface
+              deprecations and breaking changes before they hit production pipelines.
+            </p>
+            <div class="card-footer">
+              <a class="btn btn-sm" href="https://apify.com/devpulse_labs/api-changelog-breaking-monitor" target="_blank" rel="noopener noreferrer">View on Apify Store</a>
+              <span class="field-hint">devpulse_labs</span>
+            </div>
+          </article>
+
+          <article class="card card-interactive">
+            <div class="card-top">
+              <span class="badge badge-success">Live MCP Actor</span>
+              <span class="badge badge-neutral">AI Research Radar</span>
+            </div>
+            <h3>R&amp;D Topic Radar MCP</h3>
+            <p>
+              Structured Model Context Protocol (MCP) radar that monitors public engineering releases, open
+              research topics, and technical signals so AI agents and R&amp;D teams stay current.
+            </p>
+            <div class="card-footer">
+              <a class="btn btn-sm" href="https://apify.com/devpulse_labs/rd-topic-radar-mcp" target="_blank" rel="noopener noreferrer">View on Apify Store</a>
+              <span class="field-hint">devpulse_labs</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="extensions" class="section section-tight">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Upcoming Chrome Extensions</h2>
+            <p>Manifest V3 local-only browser companions with minimal permissions and published privacy policies.</p>
+          </div>
+          <span class="badge badge-warning">Chrome Web Store Queue</span>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-top">
+              <span class="badge badge-warning">Coming Soon</span>
+              <span class="badge badge-trust">100% Local Processing</span>
+            </div>
+            <h3>Local CSV &amp; Invoice Auditor</h3>
+            <p>
+              Side-panel Chrome extension for finance, ops, and e-commerce teams to inspect downloaded CSV
+              invoices and payout reports offline — flagging duplicates, missing columns, and amount anomalies.
+            </p>
+            <div class="card-footer">
+              <a class="btn btn-sm" href="./tools/csv-quick-audit.html">Try Web Version</a>
+              <a class="btn btn-ghost btn-sm" href="./privacy/local-csv-invoice-auditor.html">Privacy Policy</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="badge badge-warning">Coming Soon</span>
+              <span class="badge badge-trust">Active-Tab Only</span>
+            </div>
+            <h3>Web Table &amp; Docs Clipper</h3>
+            <p>
+              One-click Manifest V3 clipper that extracts HTML tables and structured documentation sections
+              from the currently active tab into clean Markdown, CSV, or JSON directly on your clipboard.
+            </p>
+            <div class="card-footer">
+              <a class="btn btn-sm" href="./tools/table-json-markdown.html">Try Web Converter</a>
+              <a class="btn btn-ghost btn-sm" href="./privacy/web-table-docs-clipper.html">Privacy Policy</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="section section-tight">
+      <div class="container">
+        <div class="callout callout-trust">
+          <div>
+            <h3 style="margin: 0 0 4px;">Privacy-First Architecture &amp; Chrome Web Store Compliance</h3>
+            <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">
+              DevPulse Tools collects zero telemetry, loads zero external scripts, and never transmits user input.
+              Review the official Chrome Web Store privacy policies for our extensions below.
+            </p>
+          </div>
+          <div class="pill-group">
+            <a class="btn btn-sm" href="./privacy/local-csv-invoice-auditor.html">CSV Auditor Policy</a>
+            <a class="btn btn-sm" href="./privacy/web-table-docs-clipper.html">Table Clipper Policy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>DevPulse Tools</h4>
+          <p style="margin: 0;">100% in-browser privacy utilities built with zero external trackers and zero backend uploads.</p>
+        </div>
+        <div>
+          <h4>Web Utilities</h4>
+          <ul class="footer-links">
+            <li><a href="./tools/ecommerce-margin-calculator.html">E-Commerce Margin &amp; VAT Calculator</a></li>
+            <li><a href="./tools/table-json-markdown.html">Table / JSON / Markdown Converter</a></li>
+            <li><a href="./tools/csv-quick-audit.html">CSV &amp; Invoice Quick Auditor</a></li>
+            <li><a href="./tools/cron-regex-lab.html">Cron &amp; Regex Lab</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Privacy Policies</h4>
+          <ul class="footer-links">
+            <li><a href="./privacy/local-csv-invoice-auditor.html">Local CSV &amp; Invoice Auditor</a></li>
+            <li><a href="./privacy/web-table-docs-clipper.html">Web Table &amp; Docs Clipper</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Automation &amp; Support</h4>
+          <ul class="footer-links">
+            <li><a href="https://apify.com/devpulse_labs/api-changelog-breaking-monitor" target="_blank" rel="noopener noreferrer">API Changelog Monitor (Apify)</a></li>
+            <li><a href="https://apify.com/devpulse_labs/rd-topic-radar-mcp" target="_blank" rel="noopener noreferrer">R&amp;D Topic Radar MCP (Apify)</a></li>
+            <li><a href="https://github.com/allengoldon/devpulse-tools/issues" target="_blank" rel="noopener noreferrer">Support &amp; GitHub Issues</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DevPulse Tools. Pure static client-side software.</span>
+        <span>Zero uploads · Zero cookies · Zero trackers</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/theme.js"></script>
+</body>
+</html>

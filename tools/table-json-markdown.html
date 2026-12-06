@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSV, TSV, JSON &amp; GFM Markdown Table Converter — DevPulse Tools</title>
+  <meta name="description" content="Convert and format CSV, TSV, JSON, and GitHub-Flavored Markdown tables bidirectionally inside your browser with zero uploads.">
+  <link rel="canonical" href="https://allengoldon.github.io/devpulse-tools/tools/table-json-markdown.html">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">DP</span>
+        <span>DevPulse Tools</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="./ecommerce-margin-calculator.html">E-Com Margin</a>
+        <a class="active" href="./table-json-markdown.html">Table Converter</a>
+        <a href="./csv-quick-audit.html">CSV Audit</a>
+        <a href="./cron-regex-lab.html">Cron &amp; Regex</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-trust">100% In-Browser · Zero Upload</span>
+          <span class="badge badge-accent">CSV · TSV · JSON · GFM Markdown</span>
+        </div>
+        <h1>Table / JSON / Markdown Converter</h1>
+        <p class="hero-lead">
+          Bidirectionally convert and format CSV, TSV, JSON arrays, and GitHub-Flavored Markdown tables locally
+          with RFC 4180 quote handling, pipe escaping, alignment, and transpose support.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="panel" style="margin-bottom: 18px;">
+          <div class="form-grid" style="align-items: end;">
+            <div class="field">
+              <label for="tbl-from">Source Format</label>
+              <select id="tbl-from">
+                <option value="csv" selected>CSV (Comma-Separated)</option>
+                <option value="tsv">TSV (Tab-Separated)</option>
+                <option value="json">JSON (Array of Objects / Arrays)</option>
+                <option value="markdown">GFM Markdown Table</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tbl-to">Target Format</label>
+              <select id="tbl-to">
+                <option value="markdown" selected>GFM Markdown Table</option>
+                <option value="json">JSON</option>
+                <option value="csv">CSV</option>
+                <option value="tsv">TSV</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="opt-align">Markdown Alignment</label>
+              <select id="opt-align">
+                <option value="left" selected>Left (---)</option>
+                <option value="center">Center (:---:)</option>
+                <option value="right">Right (---:)</option>
+              </select>
+            </div>
+            <div class="pill-group">
+              <button id="btn-swap" class="btn btn-sm" type="button">Swap In / Out</button>
+              <button id="btn-sample" class="btn btn-sm" type="button">Load Sample</button>
+            </div>
+          </div>
+
+          <div class="checkbox-row" style="margin-top: 14px;">
+            <label class="checkbox-label"><input id="opt-trim" type="checkbox" checked> Trim cell whitespace</label>
+            <label class="checkbox-label"><input id="opt-transpose" type="checkbox"> Transpose rows &amp; columns</label>
+            <label class="checkbox-label"><input id="opt-minify" type="checkbox"> Minify JSON output</label>
+            <label class="checkbox-label"><input id="opt-arrays" type="checkbox"> JSON as array of arrays</label>
+          </div>
+        </div>
+
+        <div class="workbench workbench-equal">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Source Input</h2>
+            </div>
+            <textarea id="tbl-input" class="code-area" spellcheck="false" aria-label="Source table input"></textarea>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Converted Output</h2>
+              <div class="pill-group">
+                <button id="btn-copy" class="btn btn-primary btn-sm" type="button">Copy Output</button>
+                <button id="btn-download" class="btn btn-sm" type="button">Download File</button>
+              </div>
+            </div>
+            <textarea id="tbl-output" class="code-area" readonly spellcheck="false" aria-label="Converted table output"></textarea>
+          </div>
+        </div>
+
+        <div id="tbl-status" class="status-bar" aria-live="polite"></div>
+
+        <div class="panel" style="margin-top: 18px;">
+          <div class="panel-header">
+            <h3>Live Table Preview (First 50 Data Rows)</h3>
+          </div>
+          <div id="tbl-preview" class="table-wrap"></div>
+        </div>
+
+        <div class="callout callout-info" style="margin-top: 22px;">
+          <div>
+            <strong>Clip HTML tables directly from any webpage in one click</strong>
+            <div class="field-hint">
+              Our upcoming <strong>Web Table &amp; Docs Clipper</strong> Chrome extension extracts live web tables
+              into clean GFM Markdown, CSV, or JSON locally using active-tab permissions only.
+            </div>
+          </div>
+          <div class="pill-group">
+            <a class="btn btn-sm" href="../index.html#extensions">Extension Overview</a>
+            <a class="btn btn-ghost btn-sm" href="../privacy/web-table-docs-clipper.html">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>&copy; 2026 DevPulse Tools · <a href="../index.html">Back to Tools Hub</a></span>
+        <span>
+          <a href="../privacy/local-csv-invoice-auditor.html">CSV Auditor Privacy</a> ·
+          <a href="../privacy/web-table-docs-clipper.html">Table Clipper Privacy</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/table-converter.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Local CSV &amp; Invoice Auditor Chrome Extension | DevPulse Tools</title>
+  <meta name="description" content="Official Chrome Web Store Privacy Policy for Local CSV &amp; Invoice Auditor by DevPulse Tools: 100% local in-browser processing, zero data collection, and zero external uploads.">
+  <link rel="canonical" href="https://allengoldon.github.io/devpulse-tools/privacy/local-csv-invoice-auditor.html">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">DP</span>
+        <span>DevPulse Tools</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="../tools/ecommerce-margin-calculator.html">E-Com Margin</a>
+        <a href="../tools/table-json-markdown.html">Table Converter</a>
+        <a href="../tools/csv-quick-audit.html">CSV Audit</a>
+        <a href="../tools/cron-regex-lab.html">Cron &amp; Regex</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-trust">Chrome Web Store Official Privacy Policy</span>
+          <span class="badge badge-neutral">Effective Date: December 6, 2026</span>
+        </div>
+        <h1>Privacy Policy: Local CSV &amp; Invoice Auditor</h1>
+        <p class="hero-lead">
+          Published by <strong>DevPulse Tools</strong>. This policy explains how the
+          <strong>Local CSV &amp; Invoice Auditor</strong> Chrome extension handles user data in compliance
+          with the Google Chrome Web Store User Data Policy.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container prose">
+        <div class="callout callout-trust" style="margin-bottom: 24px;">
+          <div>
+            <strong>Summary: 100% Local Processing · Zero Data Collection · Zero External Uploads</strong>
+            <p style="margin: 4px 0 0; font-size: 0.9rem;">
+              Every CSV file, invoice table, and audit report stays strictly inside your local browser memory.
+              No file contents, personal identifiers, or usage analytics are ever transmitted to any server.
+            </p>
+          </div>
+        </div>
+
+        <h2>1. Data We Collect</h2>
+        <p>
+          <strong>None.</strong> Local CSV &amp; Invoice Auditor does not collect, harvest, store on external
+          servers, transmit, sell, or share any personally identifiable information (PII), financial records,
+          invoice data, browsing history, authentication credentials, or device telemetry.
+        </p>
+
+        <h2>2. 100% Local In-Browser Processing</h2>
+        <p>
+          All CSV parsing, duplicate row detection, missing-field auditing, column-count validation, numeric
+          outlier checks, and cleaned CSV exports execute exclusively on your local device inside Google Chrome
+          using standard client-side JavaScript APIs. Your files are read only when you explicitly drop, select,
+          or paste them into the extension interface, and are discarded from memory when you close or clear the view.
+        </p>
+
+        <h2>3. Minimal Permissions Justification</h2>
+        <p>
+          Local CSV &amp; Invoice Auditor follows the principle of least privilege and requests only the minimal
+          Manifest V3 permissions needed for local operation:
+        </p>
+        <div class="table-wrap" style="margin: 14px 0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Permission / Capability</th>
+                <th>Purpose</th>
+                <th>External Transmission</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>storage</code> (<code>chrome.storage.local</code>)</td>
+                <td>Optionally saves user-selected local preferences such as outlier alert thresholds, cleaning toggles, and dark/light theme choice on the local device.</td>
+                <td>Never transmitted</td>
+              </tr>
+              <tr>
+                <td>User-Initiated Local File Input</td>
+                <td>Reads CSV files explicitly chosen or dropped by the user via standard browser FileReader APIs for local inspection.</td>
+                <td>Never transmitted</td>
+              </tr>
+              <tr>
+                <td>Host Permissions / Network Access</td>
+                <td>None requested. The extension makes zero outbound network requests and runs no remote code.</td>
+                <td>None</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. Third-Party Services, Analytics &amp; Remote Code</h2>
+        <ul>
+          <li><strong>No Analytics or Telemetry:</strong> No third-party web analytics, crash-reporting SDKs, behavioral telemetry, or tracking pixels.</li>
+          <li><strong>No Advertising or Data Brokers:</strong> We never sell, rent, or transfer user data to third parties.</li>
+          <li><strong>No Remotely Hosted Code:</strong> All extension scripts and stylesheets are bundled directly in the signed Chrome Web Store package in full compliance with Manifest V3.</li>
+        </ul>
+
+        <h2>5. Google Chrome Web Store Limited Use Compliance</h2>
+        <p>
+          The use of information processed by Local CSV &amp; Invoice Auditor adheres strictly to the
+          <strong>Chrome Web Store User Data Policy</strong>, including the <strong>Limited Use</strong> requirements.
+          Because all file auditing happens strictly offline in the user's browser and no user data is collected or
+          transmitted, user data is never used for advertising, creditworthiness, profiling, or training AI/ML models.
+        </p>
+
+        <h2>6. Data Retention &amp; Deletion</h2>
+        <p>
+          We do not operate any backend database and retain zero user files or audit results. Any local UI
+          preferences stored in <code>chrome.storage.local</code> remain solely on your computer and are permanently
+          deleted whenever you clear extension data or uninstall the extension from Chrome.
+        </p>
+
+        <h2>7. Policy Updates</h2>
+        <p>
+          If we ever update this privacy policy to reflect new local features or Chrome Web Store requirements,
+          the revised version will be posted at this canonical URL with an updated Effective Date.
+        </p>
+
+        <h2>8. Contact &amp; Support</h2>
+        <p>
+          If you have privacy questions, security inquiries, or support requests regarding
+          <strong>Local CSV &amp; Invoice Auditor</strong>, please open an issue on our official public support tracker:
+        </p>
+        <p>
+          <a class="btn btn-sm" href="https://github.com/allengoldon/devpulse-tools/issues" target="_blank" rel="noopener noreferrer">DevPulse Tools Support (GitHub Issues)</a>
+          <a class="btn btn-ghost btn-sm" href="../tools/csv-quick-audit.html">Try Web CSV Auditor</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>&copy; 2026 DevPulse Tools · <a href="../index.html">Back to Tools Hub</a></span>
+        <span><a href="./web-table-docs-clipper.html">Web Table &amp; Docs Clipper Privacy Policy</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/theme.js"></script>
+</body>
+</html>

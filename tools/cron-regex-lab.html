@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cron Expression Explainer &amp; Live Regex Lab — DevPulse Tools</title>
+  <meta name="description" content="Parse 5-field POSIX cron schedules into plain English with next 5 execution timestamps and test regular expressions with live match highlighting and capture group inspection locally.">
+  <link rel="canonical" href="https://allengoldon.github.io/devpulse-tools/tools/cron-regex-lab.html">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">DP</span>
+        <span>DevPulse Tools</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="./ecommerce-margin-calculator.html">E-Com Margin</a>
+        <a href="./table-json-markdown.html">Table Converter</a>
+        <a href="./csv-quick-audit.html">CSV Audit</a>
+        <a class="active" href="./cron-regex-lab.html">Cron &amp; Regex</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-trust">100% In-Browser · Zero Upload</span>
+          <span class="badge badge-accent">POSIX Cron · ECMAScript Regex</span>
+        </div>
+        <h1>Cron &amp; Regex Lab</h1>
+        <p class="hero-lead">
+          Decode 5-field cron schedules into human-readable English with the next 5 run timestamps,
+          and debug regular expressions with instant match highlighting and capture group inspection.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="panel" style="margin-bottom: 24px;">
+          <div class="panel-header">
+            <h2>1. Cron Schedule Explainer &amp; Next 5 Runs</h2>
+            <label class="checkbox-label">
+              <input id="cron-utc" type="checkbox"> Display in UTC
+            </label>
+          </div>
+
+          <div class="pill-group" style="margin-bottom: 14px;">
+            <button class="pill-btn" type="button" data-cron="*/15 9-17 * * 1-5">Weekdays Every 15m (9-17)</button>
+            <button class="pill-btn" type="button" data-cron="0 9 * * 1-5">Weekdays 09:00</button>
+            <button class="pill-btn" type="button" data-cron="0 0 * * *">Daily Midnight</button>
+            <button class="pill-btn" type="button" data-cron="30 3 * * SUN">Sundays 03:30</button>
+            <button class="pill-btn" type="button" data-cron="0 8 1 * *">1st of Month 08:00</button>
+          </div>
+
+          <div class="field" style="margin-bottom: 14px;">
+            <label for="cron-input">5-Field Cron Expression (minute hour day-of-month month day-of-week) or Macro (@daily, @hourly)</label>
+            <input id="cron-input" class="code-input" type="text" value="*/15 9-17 * * 1-5" spellcheck="false">
+          </div>
+
+          <div id="cron-status" class="status-bar" aria-live="polite"></div>
+
+          <div class="grid-2" style="margin-top: 14px;">
+            <div class="kpi-card">
+              <div class="kpi-label">Human-Readable Schedule</div>
+              <div id="cron-desc" style="font-size: 1.05rem; font-weight: 600; margin-top: 6px;">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Next 5 Scheduled Runs</div>
+              <ul id="cron-runs" style="margin: 6px 0 0; padding-left: 18px; font-size: 0.88rem;"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>2. Live Regular Expression Tester &amp; Capture Inspector</h2>
+            <div class="checkbox-row">
+              <label class="checkbox-label"><input id="flag-g" type="checkbox" value="g" checked> <code>g</code></label>
+              <label class="checkbox-label"><input id="flag-i" type="checkbox" value="i"> <code>i</code></label>
+              <label class="checkbox-label"><input id="flag-m" type="checkbox" value="m" checked> <code>m</code></label>
+              <label class="checkbox-label"><input id="flag-s" type="checkbox" value="s"> <code>s</code></label>
+              <label class="checkbox-label"><input id="flag-u" type="checkbox" value="u"> <code>u</code></label>
+            </div>
+          </div>
+
+          <div class="pill-group" style="margin-bottom: 14px;">
+            <button class="pill-btn" type="button" data-rx="(?<id>INV-\d{4}-\d{3})\s+\$(?<amount>\d+(?:\.\d{2})?)">Invoice &amp; Amount</button>
+            <button class="pill-btn" type="button" data-rx="\b(\d{4})-(\d{2})-(\d{2})\b">ISO Dates</button>
+            <button class="pill-btn" type="button" data-rx="v(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?">SemVer</button>
+            <button class="pill-btn" type="button" data-rx="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}">Email</button>
+          </div>
+
+          <div class="field" style="margin-bottom: 14px;">
+            <label for="rx-pattern">Regular Expression Pattern</label>
+            <input id="rx-pattern" class="code-input" type="text" value="(?&lt;id&gt;INV-\d{4}-\d{3})\s+\$(?&lt;amount&gt;\d+(?:\.\d{2})?)" spellcheck="false">
+          </div>
+
+          <div class="workbench workbench-equal">
+            <div class="field">
+              <label for="rx-text">Test Input String</label>
+              <textarea id="rx-text" class="code-area" spellcheck="false">2026-11-01 INV-2026-001 $1240.00 release v2.4.1-rc1 ops@example.com
+2026-11-04 INV-2026-002 $415.50 release v2.5.0 billing@example.org</textarea>
+            </div>
+            <div class="field">
+              <label>Live Match Highlighting</label>
+              <div id="rx-highlight" class="highlight-box"></div>
+            </div>
+          </div>
+
+          <div id="rx-status" class="status-bar" aria-live="polite"></div>
+
+          <div class="table-wrap" style="margin-top: 14px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Range</th>
+                  <th>Full Match</th>
+                  <th>Capture Groups ($1..$n &amp; Named)</th>
+                </tr>
+              </thead>
+              <tbody id="rx-matches-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>&copy; 2026 DevPulse Tools · <a href="../index.html">Back to Tools Hub</a></span>
+        <span>
+          <a href="../privacy/local-csv-invoice-auditor.html">CSV Auditor Privacy</a> ·
+          <a href="../privacy/web-table-docs-clipper.html">Table Clipper Privacy</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/cron-regex.js"></script>
+</body>
+</html>
