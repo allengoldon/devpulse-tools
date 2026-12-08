@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM Token &amp; AI API Cost Calculator (GPT, Claude, Gemini, DeepSeek) — DevPulse Tools</title>
+  <meta name="description" content="100% in-browser LLM token counter and AI API cost calculator with English and CJK token estimation, prompt caching savings, editable GPT/Claude/Gemini/DeepSeek reference rates, and CSV budget export in EN, JA, and DE.">
+  <link rel="canonical" href="https://allengoldon.github.io/devpulse-tools/tools/llm-token-cost-calculator.html">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">DP</span>
+        <span>DevPulse Tools</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="./ecommerce-margin-calculator.html">E-Com Margin</a>
+        <a href="./table-json-markdown.html">Table Converter</a>
+        <a href="./csv-quick-audit.html">CSV Audit</a>
+        <a href="./cron-regex-lab.html">Cron &amp; Regex</a>
+        <a class="active" href="./llm-token-cost-calculator.html">LLM Cost</a>
+      </nav>
+      <div class="header-actions">
+        <div class="pill-group" role="group" aria-label="Language switcher">
+          <button class="pill-btn active" type="button" data-lang="en">EN</button>
+          <button class="pill-btn" type="button" data-lang="ja">日本語</button>
+          <button class="pill-btn" type="button" data-lang="de">Deutsch</button>
+        </div>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-trust" data-i18n="badgeLocal">100% In-Browser · Zero Upload</span>
+          <span class="badge badge-accent" data-i18n="badgeMode">Trilingual EN / JA / DE</span>
+          <span class="badge badge-neutral" data-i18n="badgeRates">Editable Reference Rates</span>
+        </div>
+        <h1 data-i18n="heroTitle">LLM Token &amp; AI API Cost Calculator</h1>
+        <p class="hero-lead" data-i18n="heroLead">
+          Estimate prompt tokens locally for English, code, JSON, Markdown, and CJK text, then model daily,
+          monthly, and annual AI API costs with prompt caching across GPT, Claude, Gemini, and DeepSeek.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="workbench" style="margin-bottom: 20px;">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 data-i18n="promptHeading">1. Paste Prompt, JSON, or Markdown (Local Token Estimator)</h2>
+              <div class="pill-group">
+                <button class="btn btn-sm" type="button" data-sample="system_prompt" data-i18n="btnSamplePrompt">System Prompt</button>
+                <button class="btn btn-sm" type="button" data-sample="json_payload" data-i18n="btnSampleJson">JSON Payload</button>
+                <button class="btn btn-sm" type="button" data-sample="markdown_spec" data-i18n="btnSampleMd">Markdown Spec</button>
+                <button id="btn-clear-prompt" class="btn btn-sm" type="button" data-i18n="btnClearText">Clear</button>
+              </div>
+            </div>
+
+            <textarea id="prompt-input" class="code-area" spellcheck="false" aria-label="Prompt, JSON, or Markdown text"></textarea>
+
+            <div class="checkbox-row" style="margin-top: 12px; margin-bottom: 14px;">
+              <label class="checkbox-label">
+                <input id="opt-sync-tokens" type="checkbox" checked>
+                <span data-i18n="syncLabel">Auto-sync estimated tokens to Input Tokens / Call</span>
+              </label>
+            </div>
+
+            <div class="kpi-grid" style="margin-bottom: 0;">
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpiEstTokens">Estimated Input Tokens</div>
+                <div id="kpi-est-tokens" class="kpi-value">0</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpiLatinTokens">Latin / Code Tokens</div>
+                <div id="kpi-latin-tokens" class="kpi-value">0</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpiCjkTokens">CJK Tokens</div>
+                <div id="kpi-cjk-tokens" class="kpi-value">0</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpiCharsWords">Chars / Words</div>
+                <div id="kpi-chars-words" class="kpi-value">0 / 0</div>
+              </div>
+            </div>
+          </div>
+
+          <form id="llm-workload-form" class="panel" onsubmit="return false;">
+            <div class="panel-header">
+              <h2 data-i18n="workloadHeading">2. Workload &amp; Prompt Caching Parameters</h2>
+            </div>
+
+            <div class="pill-group" style="margin-bottom: 16px;">
+              <button class="pill-btn" type="button" data-workload-preset="prototype" data-i18n="preset_prototype">Starter Prototype</button>
+              <button class="pill-btn active" type="button" data-workload-preset="saas_prod" data-i18n="preset_saas_prod">SaaS Production</button>
+              <button class="pill-btn" type="button" data-workload-preset="agent_loop" data-i18n="preset_agent_loop">Agentic Loop</button>
+              <button class="pill-btn" type="button" data-workload-preset="rag_batch" data-i18n="preset_rag_batch">Long-Context RAG</button>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="in-input-tokens" data-i18n="lblInputTokens">Input Tokens / Call</label>
+                <input id="in-input-tokens" type="number" min="0" step="50" value="3500">
+                <span class="field-hint" data-i18n="hintInputSync">Typing in the prompt box updates this automatically when sync is enabled.</span>
+              </div>
+
+              <div class="field">
+                <label for="in-output-tokens" data-i18n="lblOutputTokens">Output Tokens / Call</label>
+                <input id="in-output-tokens" type="number" min="0" step="50" value="800">
+              </div>
+
+              <div class="field">
+                <label for="in-daily-calls" data-i18n="lblDailyCalls">Daily API Calls</label>
+                <input id="in-daily-calls" type="number" min="0" step="100" value="2500">
+              </div>
+
+              <div class="field">
+                <label for="in-cache-hit" data-i18n="lblCacheHit">Prompt Cache Hit Rate (%)</label>
+                <input id="in-cache-hit" type="number" min="0" max="100" step="5" value="50">
+                <span class="field-hint" data-i18n="hintCache">Portion of input tokens billed at each model's cached input rate.</span>
+              </div>
+
+              <div class="field">
+                <label for="in-days-month" data-i18n="lblDaysMonth">Billing Days / Month</label>
+                <input id="in-days-month" type="number" min="1" max="31" step="1" value="30">
+              </div>
+            </div>
+
+            <div class="kpi-grid" style="margin-top: 18px; margin-bottom: 0;">
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpiLowestMonthly">Lowest Monthly Cost</div>
+                <div id="kpi-lowest-monthly" class="kpi-value kpi-positive">$0.00</div>
+                <div id="kpi-lowest-name" class="field-hint">—</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpiHighestMonthly">Highest Monthly Cost</div>
+                <div id="kpi-highest-monthly" class="kpi-value">$0.00</div>
+                <div id="kpi-highest-name" class="field-hint">—</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpiAvgCacheSavings">Avg Monthly Cache Savings</div>
+                <div id="kpi-avg-savings" class="kpi-value kpi-positive">$0.00</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label" data-i18n="kpiMonthlyTokens">Monthly Token Volume</div>
+                <div id="kpi-monthly-tokens" class="kpi-value">0</div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 data-i18n="comparisonHeading">3. Multi-Model Cost Comparison (Editable Reference Rates)</h2>
+              <div class="field-hint" data-i18n="ratesNotice">
+                Public reference tiers (USD per 1M tokens) — click any rate cell below to override with your negotiated or latest pricing.
+              </div>
+            </div>
+            <div class="pill-group">
+              <button id="btn-reset-rates" class="btn btn-sm" type="button" data-i18n="btnResetRates">Reset Reference Rates</button>
+              <button id="btn-export-budget" class="btn btn-primary btn-sm" type="button" data-i18n="btnExportCsv">Export CSV Budget Sheet</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thModel">Model / Provider</th>
+                  <th class="num" data-i18n="thInputRate">Input $/1M</th>
+                  <th class="num" data-i18n="thCachedRate">Cached $/1M</th>
+                  <th class="num" data-i18n="thOutputRate">Output $/1M</th>
+                  <th class="num" data-i18n="thPerCall">Per Call</th>
+                  <th class="num" data-i18n="thDaily">Daily Cost</th>
+                  <th class="num" data-i18n="thMonthly">Monthly Cost</th>
+                  <th class="num" data-i18n="thAnnual">Annual (365d)</th>
+                  <th class="num" data-i18n="thCacheSave">Cache Saved/Mo</th>
+                </tr>
+              </thead>
+              <tbody id="models-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="llm-status" class="status-bar" aria-live="polite"></div>
+        </div>
+
+        <div class="callout callout-info" style="margin-top: 22px;">
+          <div>
+            <strong>Automating AI pipelines with live Apify MCP Actors?</strong>
+            <div class="field-hint">
+              Monitor breaking API changes, track global R&amp;D papers, and capture public government tenders with zero-maintenance Pay-Per-Event Apify Actors.
+            </div>
+          </div>
+          <div class="pill-group">
+            <a class="btn btn-sm" href="../index.html#apify">Explore Apify MCP Actors</a>
+            <a class="btn btn-ghost btn-sm" href="./csv-quick-audit.html">Audit Exported Billing CSVs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>&copy; 2026 DevPulse Tools · <a href="../index.html">Back to Tools Hub</a></span>
+        <span>
+          <a href="../privacy/local-csv-invoice-auditor.html">CSV Auditor Privacy</a> ·
+          <a href="../privacy/web-table-docs-clipper.html">Table Clipper Privacy</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/llm-cost-calc.js"></script>
+</body>
+</html>

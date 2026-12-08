@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DevPulse Tools — 100% In-Browser Privacy-First Utility Suite</title>
-  <meta name="description" content="Zero-upload browser utilities for cross-border e-commerce margin &amp; VAT modeling, CSV/JSON/Markdown conversion, local invoice CSV auditing, and Cron/Regex debugging.">
+  <meta name="description" content="Zero-upload browser utilities for cross-border e-commerce margin &amp; VAT modeling, LLM token &amp; AI API cost estimation, CSV/JSON/Markdown conversion, local invoice CSV auditing, and Cron/Regex debugging.">
   <link rel="canonical" href="https://allengoldon.github.io/devpulse-tools/">
   <link rel="stylesheet" href="./assets/css/styles.css">
 </head>
@@ -21,6 +21,7 @@
         <a href="./tools/table-json-markdown.html">Table Converter</a>
         <a href="./tools/csv-quick-audit.html">CSV Audit</a>
         <a href="./tools/cron-regex-lab.html">Cron &amp; Regex</a>
+        <a href="./tools/llm-token-cost-calculator.html">LLM Cost</a>
         <a href="#privacy">Privacy</a>
       </nav>
       <div class="header-actions">
@@ -42,7 +43,8 @@
           Sensitive invoices, cost sheets, tables, and expressions never leave your device.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="./tools/ecommerce-margin-calculator.html">Launch Margin Calculator</a>
+          <a class="btn btn-primary" href="./tools/llm-token-cost-calculator.html">Estimate LLM API Cost</a>
+          <a class="btn" href="./tools/ecommerce-margin-calculator.html">Launch Margin Calculator</a>
           <a class="btn" href="./tools/csv-quick-audit.html">Audit a CSV Locally</a>
           <a class="btn" href="#tools">Explore All Tools</a>
         </div>
@@ -73,9 +75,9 @@
         <div class="section-head">
           <div>
             <h2>Browser Utility Suite</h2>
-            <p>Four focused tools designed for daily workflows — instant load, offline-ready logic.</p>
+            <p>Five focused tools designed for daily workflows — instant load, offline-ready logic.</p>
           </div>
-          <span class="badge badge-trust">All 4 Tools · 100% Client-Side</span>
+          <span class="badge badge-trust">All 5 Tools · 100% Client-Side</span>
         </div>
 
         <div class="grid-2">
@@ -131,7 +133,7 @@
             </p>
             <ul class="feature-list">
               <li>Automatic numeric/currency column inspection with Tukey outlier checks</li>
-              <li>Pairs directly with the upcoming Local CSV &amp; Invoice Auditor Chrome extension</li>
+              <li>Pairs directly with our live Local CSV &amp; Invoice Instant Auditor Chrome extension</li>
             </ul>
             <div class="card-footer">
               <a class="btn btn-primary btn-sm" href="./tools/csv-quick-audit.html">Open Auditor</a>
@@ -158,6 +160,26 @@
               <span class="field-hint">Schedules &amp; patterns</span>
             </div>
           </article>
+
+          <article class="card card-interactive">
+            <div class="card-top">
+              <span class="badge badge-accent">EN · JA · DE</span>
+              <span class="badge badge-trust">Zero Upload</span>
+            </div>
+            <h3>LLM Token &amp; AI API Cost Calculator</h3>
+            <p>
+              Estimate prompt tokens locally for English, JSON, Markdown, and CJK text, then compare daily,
+              monthly, and annual API spend with prompt caching across GPT, Claude, Gemini, and DeepSeek.
+            </p>
+            <ul class="feature-list">
+              <li>Editable reference rates per 1M tokens for input, cached input, and output tiers</li>
+              <li>Instant trilingual EN / JA / DE interface and one-click CSV budget sheet export</li>
+            </ul>
+            <div class="card-footer">
+              <a class="btn btn-primary btn-sm" href="./tools/llm-token-cost-calculator.html">Open Calculator</a>
+              <span class="field-hint">AI API unit economics</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -172,7 +194,7 @@
           <span class="badge badge-success">Live on Apify Store</span>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-3">
           <article class="card card-interactive">
             <div class="card-top">
               <span class="badge badge-success">Live Actor</span>
@@ -204,6 +226,22 @@
               <span class="field-hint">devpulse_labs</span>
             </div>
           </article>
+
+          <article class="card card-interactive">
+            <div class="card-top">
+              <span class="badge badge-success">Live MCP Actor</span>
+              <span class="badge badge-neutral">Public Tenders</span>
+            </div>
+            <h3>Global Public Procurement &amp; Tender Radar</h3>
+            <p>
+              Monitor official UK Find a Tender Service (OCDS) and World Bank Procurement Notices with
+              urgency scoring, deduplication, and zero-PII structured JSON &amp; Markdown briefs.
+            </p>
+            <div class="card-footer">
+              <a class="btn btn-sm" href="https://apify.com/devpulse_labs/global-tender-radar-mcp" target="_blank" rel="noopener noreferrer">View on Apify Store</a>
+              <span class="field-hint">devpulse_labs</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -212,26 +250,29 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Upcoming Chrome Extensions</h2>
+            <h2>Chrome Extensions</h2>
             <p>Manifest V3 local-only browser companions with minimal permissions and published privacy policies.</p>
           </div>
-          <span class="badge badge-warning">Chrome Web Store Queue</span>
+          <span class="badge badge-success">Live on Chrome Web Store</span>
         </div>
 
         <div class="grid-2">
-          <article class="card">
+          <article class="card card-interactive">
             <div class="card-top">
-              <span class="badge badge-warning">Coming Soon</span>
+              <span class="badge badge-success">Live on Chrome Web Store</span>
               <span class="badge badge-trust">100% Local Processing</span>
             </div>
-            <h3>Local CSV &amp; Invoice Auditor</h3>
+            <h3>Local CSV &amp; Invoice Instant Auditor</h3>
             <p>
               Side-panel Chrome extension for finance, ops, and e-commerce teams to inspect downloaded CSV
               invoices and payout reports offline — flagging duplicates, missing columns, and amount anomalies.
             </p>
             <div class="card-footer">
-              <a class="btn btn-sm" href="./tools/csv-quick-audit.html">Try Web Version</a>
-              <a class="btn btn-ghost btn-sm" href="./privacy/local-csv-invoice-auditor.html">Privacy Policy</a>
+              <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff" target="_blank" rel="noopener noreferrer">Install · Live on Chrome Web Store</a>
+              <div class="pill-group">
+                <a class="btn btn-sm" href="./tools/csv-quick-audit.html">Try Web Version</a>
+                <a class="btn btn-ghost btn-sm" href="./privacy/local-csv-invoice-auditor.html">Privacy Policy</a>
+              </div>
             </div>
           </article>
 
@@ -287,6 +328,7 @@
             <li><a href="./tools/table-json-markdown.html">Table / JSON / Markdown Converter</a></li>
             <li><a href="./tools/csv-quick-audit.html">CSV &amp; Invoice Quick Auditor</a></li>
             <li><a href="./tools/cron-regex-lab.html">Cron &amp; Regex Lab</a></li>
+            <li><a href="./tools/llm-token-cost-calculator.html">LLM Token &amp; AI API Cost Calculator</a></li>
           </ul>
         </div>
         <div>
@@ -299,8 +341,10 @@
         <div>
           <h4>Automation &amp; Support</h4>
           <ul class="footer-links">
+            <li><a href="https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff" target="_blank" rel="noopener noreferrer">Local CSV &amp; Invoice Instant Auditor (Chrome)</a></li>
             <li><a href="https://apify.com/devpulse_labs/api-changelog-breaking-monitor" target="_blank" rel="noopener noreferrer">API Changelog Monitor (Apify)</a></li>
             <li><a href="https://apify.com/devpulse_labs/rd-topic-radar-mcp" target="_blank" rel="noopener noreferrer">R&amp;D Topic Radar MCP (Apify)</a></li>
+            <li><a href="https://apify.com/devpulse_labs/global-tender-radar-mcp" target="_blank" rel="noopener noreferrer">Global Tender Radar MCP (Apify)</a></li>
             <li><a href="https://github.com/allengoldon/devpulse-tools/issues" target="_blank" rel="noopener noreferrer">Support &amp; GitHub Issues</a></li>
           </ul>
         </div>
