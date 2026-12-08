@@ -6,11 +6,12 @@ DevPulse Tools is a zero-upload, zero-tracker, zero-CDN static web suite designe
 
 ## Included Static Pages
 
-- `site/index.html` — Hub homepage linking all 4 browser utilities, 2 published Apify Store actors (`api-changelog-breaking-monitor`, `rd-topic-radar-mcp`), and 2 upcoming Manifest V3 Chrome extensions.
+- `site/index.html` — Hub homepage linking all 5 browser utilities, 3 published Apify Store actors (`api-changelog-breaking-monitor`, `rd-topic-radar-mcp`, `global-tender-radar-mcp`), our live Chrome Web Store extension (**Local CSV & Invoice Instant Auditor**), and upcoming Manifest V3 companions.
 - `site/tools/ecommerce-margin-calculator.html` — Cross-Border E-Commerce Landed Cost, Margin & VAT/Tariff Calculator with live **EN / JA / DE** UI switching, real market presets (US Amazon FBA, EU Germany 19% VAT, UK 20% VAT, Japan 10% Consumption Tax, Shopify Direct), Break-Even ROAS, and one-click CSV export.
 - `site/tools/table-json-markdown.html` — Bidirectional CSV, TSV, JSON, and GitHub-Flavored Markdown table converter & formatter.
-- `site/tools/csv-quick-audit.html` — Local CSV & invoice anomaly detector (duplicate rows, missing fields, column mismatches, negative amounts, statistical outliers) with one-click cleaned CSV export.
+- `site/tools/csv-quick-audit.html` — Local CSV & invoice anomaly detector (duplicate rows, missing fields, column mismatches, negative amounts, statistical outliers) with one-click cleaned CSV export and live Chrome Web Store extension link.
 - `site/tools/cron-regex-lab.html` — 5-field POSIX Cron schedule explainer with next 5 execution timestamps and live ECMAScript regex matcher with capture group inspection.
+- `site/tools/llm-token-cost-calculator.html` — Trilingual (**EN / JA / DE**) LLM Token & AI API Cost Calculator with real-time English/code/JSON/Markdown and CJK token estimation, prompt caching savings modeling, editable GPT/Claude/Gemini/DeepSeek reference rates, and one-click CSV budget export.
 - `site/privacy/local-csv-invoice-auditor.html` — Official Chrome Web Store privacy policy for **Local CSV & Invoice Auditor**.
 - `site/privacy/web-table-docs-clipper.html` — Official Chrome Web Store privacy policy for **Web Table & Docs Clipper**.
 

@@ -25,10 +25,12 @@ REQUIRED_FILES = [
     "site/assets/js/table-converter.js",
     "site/assets/js/csv-audit.js",
     "site/assets/js/cron-regex.js",
+    "site/assets/js/llm-cost-calc.js",
     "site/tools/ecommerce-margin-calculator.html",
     "site/tools/table-json-markdown.html",
     "site/tools/csv-quick-audit.html",
     "site/tools/cron-regex-lab.html",
+    "site/tools/llm-token-cost-calculator.html",
     "site/privacy/local-csv-invoice-auditor.html",
     "site/privacy/web-table-docs-clipper.html",
     "tests/test_js_logic.js",
@@ -36,6 +38,7 @@ REQUIRED_FILES = [
 
 ALLOWED_EXTERNAL_PREFIXES = (
     "https://apify.com/devpulse_labs/",
+    "https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff",
     "https://github.com/allengoldon/devpulse-tools",
     CANONICAL_BASE,
 )
@@ -65,10 +68,12 @@ FORBIDDEN_LEAK_PATTERNS = [
 
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
-# Files allowed to contain Japanese locale text for the trilingual EN / JA / DE calculator
+# Files allowed to contain Japanese locale text for trilingual EN / JA / DE calculators
 JAPANESE_LOCALE_FILES = {
     "site/tools/ecommerce-margin-calculator.html",
     "site/assets/js/ecommerce-calc.js",
+    "site/tools/llm-token-cost-calculator.html",
+    "site/assets/js/llm-cost-calc.js",
 }
 
 
@@ -104,7 +109,7 @@ class DevPulseSiteTests(unittest.TestCase):
 
     def test_relative_links_and_zero_404(self) -> None:
         html_files = sorted(SITE_DIR.rglob("*.html"))
-        self.assertEqual(len(html_files), 7, "Expected exactly 7 HTML pages in site/")
+        self.assertEqual(len(html_files), 8, "Expected exactly 8 HTML pages in site/")
 
         for html_file in html_files:
             parser = AssetLinkCollector()
@@ -220,7 +225,12 @@ class DevPulseSiteTests(unittest.TestCase):
         root = tree.getroot()
         ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         locs = [el.text.strip() for el in root.findall("sm:url/sm:loc", ns) if el.text]
-        self.assertEqual(len(locs), 7, "Sitemap should list all 7 public HTML pages")
+        self.assertEqual(len(locs), 8, "Sitemap should list all 8 public HTML pages")
+        self.assertIn(
+            f"{CANONICAL_BASE}tools/llm-token-cost-calculator.html",
+            locs,
+            "Sitemap must include the LLM Token & AI API Cost Calculator page",
+        )
 
         for loc in locs:
             self.assertTrue(loc.startswith(CANONICAL_BASE), f"Invalid sitemap URL: {loc}")
@@ -241,6 +251,29 @@ class DevPulseSiteTests(unittest.TestCase):
 
         for perm in ("activeTab", "scripting", "storage", "clipboardWrite"):
             self.assertIn(perm, clipper_policy, f"clipper policy missing permission explanation: {perm}")
+
+    def test_live_store_links_and_llm_calculator_page(self) -> None:
+        cws_url = "https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff"
+        tender_actor_url = "https://apify.com/devpulse_labs/global-tender-radar-mcp"
+
+        index_html = (SITE_DIR / "index.html").read_text(encoding="utf-8")
+        csv_html = (SITE_DIR / "tools/csv-quick-audit.html").read_text(encoding="utf-8")
+        llm_html = (SITE_DIR / "tools/llm-token-cost-calculator.html").read_text(encoding="utf-8")
+
+        self.assertIn(cws_url, index_html, "index.html must link to live Chrome Web Store extension")
+        self.assertIn("Live on Chrome Web Store", index_html)
+        self.assertIn(tender_actor_url, index_html, "index.html must include Global Tender Radar MCP card")
+        self.assertIn("./tools/llm-token-cost-calculator.html", index_html)
+
+        self.assertIn(cws_url, csv_html, "csv-quick-audit.html must link to live Chrome Web Store extension")
+        self.assertIn("Live on Chrome Web Store", csv_html)
+
+        self.assertIn('data-lang="en"', llm_html)
+        self.assertIn('data-lang="ja"', llm_html)
+        self.assertIn('data-lang="de"', llm_html)
+        self.assertIn("Editable Reference Rates", llm_html)
+        self.assertIn("../assets/js/llm-cost-calc.js", llm_html)
+        self.assertIn("btn-export-budget", llm_html)
 
     def test_jsc_core_logic_suite(self) -> None:
         self.assertTrue(JSC_BIN.is_file(), f"macOS JavaScriptCore binary missing at {JSC_BIN}")

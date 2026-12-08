@@ -1,4 +1,4 @@
-/* Automated JavaScriptCore (jsc) unit test suite for all 4 DevPulse Tools engines.
+/* Automated JavaScriptCore (jsc) unit test suite for all 5 DevPulse Tools engines.
  * Run with working directory set to the devpulse-tools-hub root:
  *   jsc tests/test_js_logic.js
  */
@@ -8,6 +8,7 @@ load("site/assets/js/ecommerce-calc.js");
 load("site/assets/js/table-converter.js");
 load("site/assets/js/csv-audit.js");
 load("site/assets/js/cron-regex.js");
+load("site/assets/js/llm-cost-calc.js");
 
 var passed = 0;
 
@@ -274,6 +275,116 @@ function assertThrows(fn, msg) {
   /* Invalid regex handled gracefully */
   var badRx = C.runRegex("[unclosed", "g", "test");
   assert(badRx.valid === false && typeof badRx.error === "string", "Invalid regex returns structured error");
+})();
+
+/* ============================================================
+ * 5. LLM Token & AI API Cost Calculator
+ * ============================================================ */
+(function testLlmCostCalc() {
+  var L = globalThis.DevPulseLlmCostCalc;
+  assert(L && typeof L.estimateTokens === "function", "DevPulseLlmCostCalc exported");
+  assert(typeof L.calculateModelCost === "function", "calculateModelCost exported");
+  assert(typeof L.compareModels === "function", "compareModels exported");
+  assert(typeof L.buildBudgetCsv === "function", "buildBudgetCsv exported");
+
+  /* Verify EN / JA / DE i18n dictionary parity */
+  var enKeys = Object.keys(L.I18N.en).sort();
+  var jaKeys = Object.keys(L.I18N.ja).sort();
+  var deKeys = Object.keys(L.I18N.de).sort();
+  assert(enKeys.length >= 35, "LLM calc EN dictionary populated");
+  assert(JSON.stringify(enKeys) === JSON.stringify(jaKeys), "LLM calc JA keys match EN keys");
+  assert(JSON.stringify(enKeys) === JSON.stringify(deKeys), "LLM calc DE keys match EN keys");
+  for (var k = 0; k < enKeys.length; k++) {
+    assert(L.I18N.ja[enKeys[k]].length > 0, "LLM calc JA string non-empty: " + enKeys[k]);
+    assert(L.I18N.de[enKeys[k]].length > 0, "LLM calc DE string non-empty: " + enKeys[k]);
+  }
+
+  /* Verify default providers cover GPT, Claude, Gemini, DeepSeek + Custom */
+  assert(L.DEFAULT_MODELS.length >= 8, "Includes mainstream LLM model catalog");
+  var providers = {};
+  for (var m = 0; m < L.DEFAULT_MODELS.length; m++) {
+    providers[L.DEFAULT_MODELS[m].provider] = true;
+  }
+  assert(providers.OpenAI && providers.Anthropic && providers.Google && providers.DeepSeek, "Covers OpenAI, Anthropic, Google, DeepSeek");
+
+  /* Empty input estimation */
+  var emptyEst = L.estimateTokens("");
+  assert(emptyEst.totalTokens === 0 && emptyEst.cjkTokens === 0 && emptyEst.latinTokens === 0, "Empty text yields 0 tokens");
+
+  /* English prose & JSON estimation */
+  var enEst = L.estimateTokens("Build reliable zero-upload developer utilities for API cost forecasting.");
+  assert(enEst.totalTokens > 8 && enEst.totalTokens < 30, "English prompt token estimate in realistic range");
+  assert(enEst.cjkChars === 0 && enEst.cjkTokens === 0, "English text has 0 CJK tokens");
+
+  var jsonEst = L.estimateTokens(L.SAMPLE_PROMPTS.json_payload);
+  assert(jsonEst.totalTokens > 40, "JSON payload produces structured token count");
+
+  /* CJK text via Unicode escapes (keeps test file ASCII-clean) */
+  var cjkOnly = "\u65e5\u672c\u8a9e\u306e\u30d7\u30ed\u30f3\u30d7\u30c8\u8a08\u7b97";
+  var cjkEst = L.estimateTokens(cjkOnly);
+  assert(cjkEst.cjkChars === 11, "Counts 11 CJK characters");
+  assert(cjkEst.cjkTokens >= 11, "CJK tokens reflect >=1 token per CJK char");
+  assert(cjkEst.latinTokens === 0, "Pure CJK text has 0 Latin tokens");
+
+  var mixedEst = L.estimateTokens("API cost: " + cjkOnly);
+  assert(mixedEst.latinTokens > 0 && mixedEst.cjkTokens === cjkEst.cjkTokens, "Mixed English+CJK separates Latin and CJK tokens");
+  assert(mixedEst.totalTokens === mixedEst.latinTokens + mixedEst.cjkTokens, "Total equals Latin + CJK tokens");
+
+  /* Exact cost calculation math with prompt caching */
+  var testModel = {
+    id: "test-model",
+    provider: "Custom",
+    name: "Test Model",
+    inputPer1M: 2.0,
+    cachedInputPer1M: 0.5,
+    outputPer1M: 8.0
+  };
+  var workload = {
+    inputTokens: 10000,
+    outputTokens: 2000,
+    dailyCalls: 1000,
+    cacheHitPct: 50,
+    daysPerMonth: 30
+  };
+  var cost = L.calculateModelCost(testModel, workload);
+  /* Per call: (5000*2 + 5000*0.5 + 2000*8) / 1e6 = (10000 + 2500 + 16000)/1e6 = 0.0285 */
+  assertClose(cost.costPerCall, 0.0285, 1e-8, "Cost per call with 50% cache hit");
+  assertClose(cost.dailyCost, 28.5, 1e-6, "Daily cost (1000 calls)");
+  assertClose(cost.monthlyCost, 855.0, 1e-6, "Monthly cost (30 days)");
+  assertClose(cost.annualCost, 28.5 * 365, 1e-6, "Annual cost (365 days)");
+
+  /* Uncached per call: (10000*2 + 2000*8)/1e6 = 0.036; monthly = 1080; savings = 225 */
+  assertClose(cost.monthlyCacheSavings, 225.0, 1e-6, "Monthly prompt cache savings exact");
+
+  /* 0% cache hit yields zero cache savings */
+  var noCache = L.calculateModelCost(testModel, Object.assign({}, workload, { cacheHitPct: 0 }));
+  assertClose(noCache.monthlyCacheSavings, 0, 1e-8, "0% cache hit yields $0 cache savings");
+  assertClose(noCache.monthlyCost, 1080.0, 1e-6, "0% cache hit monthly cost exact");
+
+  /* 100% cache hit uses only cachedInputPer1M */
+  var fullCache = L.calculateModelCost(testModel, Object.assign({}, workload, { cacheHitPct: 100 }));
+  /* Per call: (10000*0.5 + 2000*8)/1e6 = 0.021 -> monthly = 630 */
+  assertClose(fullCache.monthlyCost, 630.0, 1e-6, "100% cache hit monthly cost exact");
+
+  /* Multi-model comparison with custom edited rate */
+  var customModels = L.DEFAULT_MODELS.map(function (item) { return Object.assign({}, item); });
+  customModels[customModels.length - 1].inputPer1M = 0.05;
+  customModels[customModels.length - 1].cachedInputPer1M = 0.01;
+  customModels[customModels.length - 1].outputPer1M = 0.10;
+  var cmp = L.compareModels(customModels, workload);
+  assert(cmp.rows.length === customModels.length, "Comparison returns all models");
+  assert(cmp.lowest.id === "custom-model", "Custom edited lowest rate wins comparison");
+  assert(cmp.highest.monthlyCost > cmp.lowest.monthlyCost, "Highest cost exceeds lowest cost");
+  assert(cmp.monthlyTokens === 360000000, "Monthly token volume = (10k+2k)*1000*30 = 360M");
+
+  /* CSV budget export across EN / JA / DE */
+  var csvEn = L.buildBudgetCsv(workload, cmp, "en");
+  var csvJa = L.buildBudgetCsv(workload, cmp, "ja");
+  var csvDe = L.buildBudgetCsv(workload, cmp, "de");
+  assert(csvEn.indexOf("DevPulse LLM API Cost Budget") === 0, "EN CSV title present");
+  assert(csvEn.indexOf("GPT-4.1") !== -1 && csvEn.indexOf("DeepSeek-V3 (Chat)") !== -1, "EN CSV lists models");
+  assert(csvJa.indexOf("50%") !== -1 && csvJa.indexOf("Claude Sonnet 4") !== -1, "JA CSV includes cache rate and models");
+  assert(csvDe.indexOf("DevPulse LLM-API-Kostenbudget") === 0, "DE CSV German title present");
 })();
 
 print("ALL JS LOGIC TESTS PASSED (" + passed + " assertions)");
