@@ -6,7 +6,7 @@ DevPulse Tools is a zero-upload, zero-tracker, zero-CDN static web suite designe
 
 ## Included Static Pages
 
-- `site/index.html` — Hub homepage linking all 5 browser utilities, 3 published Apify Store actors (`api-changelog-breaking-monitor`, `rd-topic-radar-mcp`, `global-tender-radar-mcp`), our live Chrome Web Store extension (**Local CSV & Invoice Instant Auditor**), and upcoming Manifest V3 companions.
+- `site/index.html` — Hub homepage linking all 5 browser utilities, all 13 `v0.1.0` zero-clone `uvx` MCP servers (including 10 live Apify Store actors), the `$99` Solo / `$149` Agency All-Access Bundle & live Gumroad packs, all 7 zero-upload DevPulse free web suites, and our live Chrome Web Store extensions (**Local CSV & Invoice Instant Auditor** & **Web Table & Docs Clipper**).
 - `site/tools/ecommerce-margin-calculator.html` — Cross-Border E-Commerce Landed Cost, Margin & VAT/Tariff Calculator with live **EN / JA / DE** UI switching, real market presets (US Amazon FBA, EU Germany 19% VAT, UK 20% VAT, Japan 10% Consumption Tax, Shopify Direct), Break-Even ROAS, and one-click CSV export.
 - `site/tools/table-json-markdown.html` — Bidirectional CSV, TSV, JSON, and GitHub-Flavored Markdown table converter & formatter.
 - `site/tools/csv-quick-audit.html` — Local CSV & invoice anomaly detector (duplicate rows, missing fields, column mismatches, negative amounts, statistical outliers) with one-click cleaned CSV export and live Chrome Web Store extension link.

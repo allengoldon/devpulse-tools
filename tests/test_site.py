@@ -37,10 +37,12 @@ REQUIRED_FILES = [
 ]
 
 ALLOWED_EXTERNAL_PREFIXES = (
-    "https://apify.com/devpulse_labs/",
+    "https://apify.com/devpulse_labs",
     "https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff",
     "https://chromewebstore.google.com/detail/iabcpmmggiiejbmjjgjikamngcgpbdko",
-    "https://github.com/allengoldon/devpulse-tools",
+    "https://github.com/allengoldon/",
+    "https://allengoldon.github.io/",
+    "https://havsoul.gumroad.com/",
     CANONICAL_BASE,
 )
 
@@ -275,6 +277,47 @@ class DevPulseSiteTests(unittest.TestCase):
         self.assertIn("Editable Reference Rates", llm_html)
         self.assertIn("../assets/js/llm-cost-calc.js", llm_html)
         self.assertIn("btn-export-budget", llm_html)
+
+    def test_full_ecosystem_portal_coverage(self) -> None:
+        index_html = (SITE_DIR / "index.html").read_text(encoding="utf-8")
+        expected_mcp_repos = [
+            "api-changelog-breaking-monitor",
+            "rd-topic-radar-mcp",
+            "global-tender-radar-mcp",
+            "ai-site-seo-llms-audit-mcp",
+            "us-startup-funding-radar-mcp",
+            "package-supply-chain-intel-mcp",
+            "hn-signal-radar-mcp",
+            "ofac-sanctions-kyb-radar-mcp",
+            "domain-tls-dns-security-mcp",
+            "cisa-kev-nvd-radar-mcp",
+            "clinical-trials-biotech-radar-mcp",
+            "podcast-rss-intel-mcp",
+            "grants-gov-funding-radar-mcp",
+        ]
+        for repo in expected_mcp_repos:
+            self.assertIn(
+                f"https://github.com/allengoldon/{repo}",
+                index_html,
+                f"index.html missing MCP repo link for {repo}",
+            )
+
+        self.assertIn("$99", index_html)
+        self.assertIn("$149", index_html)
+        self.assertIn("All-Access Bundle", index_html)
+        self.assertIn("https://havsoul.gumroad.com/", index_html)
+
+        expected_free_sites = [
+            "https://allengoldon.github.io/devpulse-tools/",
+            "https://allengoldon.github.io/zeroupload-micro-tools/",
+            "https://allengoldon.github.io/marginledger-tools/",
+            "https://allengoldon.github.io/jp-de-freelance-tools/",
+            "https://allengoldon.github.io/devpulse-privacy-pages/",
+            "https://allengoldon.github.io/llms-txt-geo-tools/",
+            "https://allengoldon.github.io/mcp-config-studio/",
+        ]
+        for site_url in expected_free_sites:
+            self.assertIn(site_url, index_html, f"index.html missing free web suite {site_url}")
 
     def test_jsc_core_logic_suite(self) -> None:
         self.assertTrue(JSC_BIN.is_file(), f"macOS JavaScriptCore binary missing at {JSC_BIN}")
