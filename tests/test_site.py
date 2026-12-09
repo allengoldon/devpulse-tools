@@ -315,6 +315,8 @@ class DevPulseSiteTests(unittest.TestCase):
             "https://allengoldon.github.io/devpulse-privacy-pages/",
             "https://allengoldon.github.io/llms-txt-geo-tools/",
             "https://allengoldon.github.io/mcp-config-studio/",
+            "https://allengoldon.github.io/openapi-diff-studio/",
+            "https://allengoldon.github.io/json-schema-zod-studio/",
         ]
         for site_url in expected_free_sites:
             self.assertIn(site_url, index_html, f"index.html missing free web suite {site_url}")
