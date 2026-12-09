@@ -41,6 +41,7 @@ ALLOWED_EXTERNAL_PREFIXES = (
     "https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff",
     "https://chromewebstore.google.com/detail/iabcpmmggiiejbmjjgjikamngcgpbdko",
     "https://github.com/allengoldon/",
+    "https://github.com/TensorBlock/awesome-mcp-servers",
     "https://allengoldon.github.io/",
     "https://havsoul.gumroad.com/",
     CANONICAL_BASE,
@@ -317,9 +318,12 @@ class DevPulseSiteTests(unittest.TestCase):
             "https://allengoldon.github.io/mcp-config-studio/",
             "https://allengoldon.github.io/openapi-diff-studio/",
             "https://allengoldon.github.io/json-schema-zod-studio/",
+            "https://allengoldon.github.io/csp-security-headers-studio/",
         ]
         for site_url in expected_free_sites:
             self.assertIn(site_url, index_html, f"index.html missing free web suite {site_url}")
+        self.assertIn("https://github.com/TensorBlock/awesome-mcp-servers", index_html)
+        self.assertIn("13 merged PRs", index_html)
 
     def test_jsc_core_logic_suite(self) -> None:
         self.assertTrue(JSC_BIN.is_file(), f"macOS JavaScriptCore binary missing at {JSC_BIN}")
