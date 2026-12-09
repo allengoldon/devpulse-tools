@@ -39,6 +39,7 @@ REQUIRED_FILES = [
 ALLOWED_EXTERNAL_PREFIXES = (
     "https://apify.com/devpulse_labs/",
     "https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff",
+    "https://chromewebstore.google.com/detail/iabcpmmggiiejbmjjgjikamngcgpbdko",
     "https://github.com/allengoldon/devpulse-tools",
     CANONICAL_BASE,
 )
