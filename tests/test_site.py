@@ -303,6 +303,8 @@ class DevPulseSiteTests(unittest.TestCase):
             "saas-ai-statuspage-incident-radar-mcp",
             "github-repo-adoption-health-mcp",
             "llm-api-pricing-context-radar-mcp",
+            "worldbank-macro-fx-country-radar-mcp",
+            "scholarly-openalex-crossref-radar-mcp",
         ]
         for repo in expected_mcp_repos:
             self.assertIn(
@@ -330,6 +332,7 @@ class DevPulseSiteTests(unittest.TestCase):
             "https://allengoldon.github.io/n8n-workflow-json-auditor-studio/",
             "https://allengoldon.github.io/saas-sla-statuspage-studio/",
             "https://allengoldon.github.io/llm-pricing-finops-calculator/",
+            "https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/",
         ]
         for site_url in expected_free_sites:
             self.assertIn(site_url, index_html, f"index.html missing free web suite {site_url}")
