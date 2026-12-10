@@ -42,6 +42,7 @@ ALLOWED_EXTERNAL_PREFIXES = (
     "https://chromewebstore.google.com/detail/iabcpmmggiiejbmjjgjikamngcgpbdko",
     "https://github.com/allengoldon/",
     "https://github.com/TensorBlock/awesome-mcp-servers",
+    "https://github.com/toolsdk-ai/toolsdk-mcp-registry",
     "https://allengoldon.github.io/",
     "https://havsoul.gumroad.com/",
     CANONICAL_BASE,
@@ -295,6 +296,10 @@ class DevPulseSiteTests(unittest.TestCase):
             "clinical-trials-biotech-radar-mcp",
             "podcast-rss-intel-mcp",
             "grants-gov-funding-radar-mcp",
+            "sec-edgar-13f-8k-radar-mcp",
+            "openfda-regulatory-radar-mcp",
+            "federal-register-rulemaking-radar-mcp",
+            "website-tech-stack-headers-mcp",
         ]
         for repo in expected_mcp_repos:
             self.assertIn(
@@ -319,11 +324,13 @@ class DevPulseSiteTests(unittest.TestCase):
             "https://allengoldon.github.io/openapi-diff-studio/",
             "https://allengoldon.github.io/json-schema-zod-studio/",
             "https://allengoldon.github.io/csp-security-headers-studio/",
+            "https://allengoldon.github.io/n8n-workflow-json-auditor-studio/",
         ]
         for site_url in expected_free_sites:
             self.assertIn(site_url, index_html, f"index.html missing free web suite {site_url}")
         self.assertIn("https://github.com/TensorBlock/awesome-mcp-servers", index_html)
-        self.assertIn("13 merged PRs", index_html)
+        self.assertIn("https://github.com/toolsdk-ai/toolsdk-mcp-registry", index_html)
+        self.assertIn("21 merged directory PRs", index_html)
 
     def test_jsc_core_logic_suite(self) -> None:
         self.assertTrue(JSC_BIN.is_file(), f"macOS JavaScriptCore binary missing at {JSC_BIN}")
