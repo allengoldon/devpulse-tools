@@ -333,9 +333,49 @@ class DevPulseSiteTests(unittest.TestCase):
             "https://allengoldon.github.io/saas-sla-statuspage-studio/",
             "https://allengoldon.github.io/llm-pricing-finops-calculator/",
             "https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/",
+            "https://allengoldon.github.io/mcp-client-sandbox-tester/",
         ]
         for site_url in expected_free_sites:
             self.assertIn(site_url, index_html, f"index.html missing free web suite {site_url}")
+
+        expected_live_apify = [
+            "api-changelog-breaking-monitor",
+            "rd-topic-radar-mcp",
+            "global-tender-radar-mcp",
+            "ai-site-seo-llms-audit-mcp",
+            "us-startup-funding-radar-mcp",
+            "package-supply-chain-intel-mcp",
+            "hn-signal-radar-mcp",
+            "ofac-sanctions-kyb-radar-mcp",
+            "domain-tls-dns-security-mcp",
+            "cisa-kev-nvd-radar-mcp",
+            "clinical-trials-biotech-radar-mcp",
+            "podcast-rss-intel-mcp",
+            "grants-gov-funding-radar-mcp",
+            "sec-edgar-13f-8k-radar-mcp",
+            "openfda-regulatory-radar-mcp",
+            "website-tech-stack-headers-mcp",
+            "github-repo-adoption-health-mcp",
+            "llm-api-pricing-context-radar-mcp",
+        ]
+        for actor in expected_live_apify:
+            self.assertIn(f"https://apify.com/devpulse_labs/{actor}", index_html)
+
+        expected_live_gumroad = [
+            "devpulse-all-access-bundle",
+            "n8n-b2b-compliance-automation-pack",
+            "mcp-production-starter-kit",
+            "opsguard-automation-pack",
+            "local-csv-invoice-auditor-pro",
+            "web-table-docs-clipper-pro",
+            "ai-geo-audit-agency-kit",
+            "devsecops-evidence-pack",
+            "ai-geo-schema-inspector-pro",
+        ]
+        for slug in expected_live_gumroad:
+            self.assertIn(f"https://havsoul.gumroad.com/l/{slug}", index_html)
+
+        self.assertIn("https://github.com/allengoldon/devpulse-ai-ready-pr-gate", index_html)
         self.assertIn("https://github.com/TensorBlock/awesome-mcp-servers", index_html)
         self.assertIn("https://github.com/toolsdk-ai/toolsdk-mcp-registry", index_html)
         self.assertIn("21 merged directory PRs", index_html)
