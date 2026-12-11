@@ -305,6 +305,7 @@ class DevPulseSiteTests(unittest.TestCase):
             "llm-api-pricing-context-radar-mcp",
             "worldbank-macro-fx-country-radar-mcp",
             "scholarly-openalex-crossref-radar-mcp",
+            "rdap-asn-bgp-whois-radar-mcp",
         ]
         for repo in expected_mcp_repos:
             self.assertIn(
@@ -334,6 +335,7 @@ class DevPulseSiteTests(unittest.TestCase):
             "https://allengoldon.github.io/llm-pricing-finops-calculator/",
             "https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/",
             "https://allengoldon.github.io/mcp-client-sandbox-tester/",
+            "https://allengoldon.github.io/mcp-github-action-pr-gate-studio/",
         ]
         for site_url in expected_free_sites:
             self.assertIn(site_url, index_html, f"index.html missing free web suite {site_url}")
@@ -363,6 +365,8 @@ class DevPulseSiteTests(unittest.TestCase):
 
         expected_live_gumroad = [
             "devpulse-all-access-bundle",
+            "devpulse-mcp-openapi-guardian-pro",
+            "ai-finops-provider-sla-control-pack",
             "n8n-b2b-compliance-automation-pack",
             "mcp-production-starter-kit",
             "opsguard-automation-pack",
