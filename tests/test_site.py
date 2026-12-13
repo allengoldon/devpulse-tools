@@ -18,6 +18,7 @@ REQUIRED_FILES = [
     "site/.nojekyll",
     "site/robots.txt",
     "site/sitemap.xml",
+    "site/llms.txt",
     "site/index.html",
     "site/assets/css/styles.css",
     "site/assets/js/theme.js",
@@ -225,6 +226,18 @@ class DevPulseSiteTests(unittest.TestCase):
     def test_sitemap_and_robots_valid(self) -> None:
         robots = (SITE_DIR / "robots.txt").read_text(encoding="utf-8")
         self.assertIn(f"Sitemap: {CANONICAL_BASE}sitemap.xml", robots)
+        self.assertIn(f"{CANONICAL_BASE}llms.txt", robots)
+        for bot in ("OAI-SearchBot", "PerplexityBot", "Claude-SearchBot", "GPTBot", "ClaudeBot"):
+            self.assertIn(bot, robots)
+
+        llms_txt = (SITE_DIR / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn("container-image-osv-dockerhub-radar-mcp", llms_txt)
+        self.assertIn("us-regulatory-sec-federal-register-pack", llms_txt)
+        self.assertIn("eu-xrechnung-japan-einvoice-compliance-pack", llms_txt)
+        self.assertIn("devpulse-mcp-openapi-guardian-pro", llms_txt)
+        self.assertIn("oihceabclgljfcekfmjddbachfbaefff", llms_txt)
+        self.assertIn("iabcpmmggiiejbmjjgjikamngcgpbdko", llms_txt)
+        self.assertIn("devpulse-ai-ready-pr-gate", llms_txt)
 
         tree = ET.parse(SITE_DIR / "sitemap.xml")
         root = tree.getroot()
@@ -306,6 +319,7 @@ class DevPulseSiteTests(unittest.TestCase):
             "worldbank-macro-fx-country-radar-mcp",
             "scholarly-openalex-crossref-radar-mcp",
             "rdap-asn-bgp-whois-radar-mcp",
+            "container-image-osv-dockerhub-radar-mcp",
         ]
         for repo in expected_mcp_repos:
             self.assertIn(
@@ -366,7 +380,9 @@ class DevPulseSiteTests(unittest.TestCase):
         expected_live_gumroad = [
             "devpulse-all-access-bundle",
             "devpulse-mcp-openapi-guardian-pro",
+            "eu-xrechnung-japan-einvoice-compliance-pack",
             "ai-finops-provider-sla-control-pack",
+            "us-regulatory-sec-federal-register-pack",
             "n8n-b2b-compliance-automation-pack",
             "mcp-production-starter-kit",
             "opsguard-automation-pack",
@@ -378,6 +394,13 @@ class DevPulseSiteTests(unittest.TestCase):
         ]
         for slug in expected_live_gumroad:
             self.assertIn(f"https://havsoul.gumroad.com/l/{slug}", index_html)
+        for dead_slug in (
+            "competitor-changelog-monitor-kit",
+            "openapi-payload-diff-inspector-pro",
+            "gov-grants-toolkit",
+            "fda-medtech-regulatory-kit",
+        ):
+            self.assertNotIn(dead_slug, index_html)
 
         self.assertIn("https://github.com/allengoldon/devpulse-ai-ready-pr-gate", index_html)
         self.assertIn("https://github.com/TensorBlock/awesome-mcp-servers", index_html)
