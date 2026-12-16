@@ -42,6 +42,7 @@ ALLOWED_EXTERNAL_PREFIXES = (
     "https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff",
     "https://chromewebstore.google.com/detail/iabcpmmggiiejbmjjgjikamngcgpbdko",
     "https://github.com/allengoldon/",
+    "https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate",
     "https://github.com/TensorBlock/awesome-mcp-servers",
     "https://github.com/toolsdk-ai/toolsdk-mcp-registry",
     "https://allengoldon.github.io/",
