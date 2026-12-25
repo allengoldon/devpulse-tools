@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'self'; form-action 'self'">
   <title>LLM Token &amp; AI API Cost Calculator (GPT, Claude, Gemini, DeepSeek) — DevPulse Tools</title>
   <meta name="description" content="100% in-browser LLM token counter and AI API cost calculator with English and CJK token estimation, prompt caching savings, editable GPT/Claude/Gemini/DeepSeek reference rates, and CSV budget export in EN, JA, and DE.">
   <link rel="canonical" href="https://allengoldon.github.io/devpulse-tools/tools/llm-token-cost-calculator.html">
   <link rel="stylesheet" href="../assets/css/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LLM Token & AI API Cost Calculator","url":"https://allengoldon.github.io/devpulse-tools/tools/llm-token-cost-calculator.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"100% in-browser trilingual LLM token estimator and AI API cost calculator modeling prompt caching and monthly spend across GPT, Claude, Gemini, and DeepSeek."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are pasted system prompts or JSON payloads uploaded when estimating token counts?","acceptedAnswer":{"@type":"Answer","text":"No. Token estimation and multi-model cost comparisons execute 100% locally in browser memory under connect-src 'none'."}},{"@type":"Question","name":"How can engineering leaders generate CFO-ready AI FinOps and provider SLA budgets in CI?","acceptedAnswer":{"@type":"Answer","text":"Use the AI Engineering FinOps & Provider SLA Control Pack ($39 Solo / $79 Team) for deterministic CLI governance, printable white-label CFO HTML/PDF dossiers, and CI spend gates."}}]}</script>
 </head>
 <body>
   <header class="site-header">
@@ -193,18 +196,35 @@
           <div id="llm-status" class="status-bar" aria-live="polite"></div>
         </div>
 
-        <div class="callout callout-info" style="margin-top: 22px;">
-          <div>
-            <strong>Automating AI pipelines with live Apify MCP Actors?</strong>
-            <div class="field-hint">
-              Monitor breaking API changes, track global R&amp;D papers, and capture public government tenders with zero-maintenance Pay-Per-Event Apify Actors.
+        <aside class="dp-compare-strip" aria-label="Free Browser LLM Calculator vs AI FinOps Control Pack">
+          <div class="dp-compare-head">
+            <span class="dp-compare-kicker">Free Browser Calculator vs. AI FinOps &amp; Provider SLA Control Pack</span>
+            <span class="dp-compare-anchor">One-time purchase · Zero recurring SaaS · All-Access Bundle $99 Solo / $149 Agency</span>
+          </div>
+          <div class="dp-compare-grid">
+            <div class="dp-compare-col">
+              <h3>Free Browser Tool ($0 · Right Here)</h3>
+              <p>Interactive EN/JA/DE token estimation, editable reference rates, prompt-caching savings, and CSV budget sheet export strictly offline (<code>connect-src 'none'</code>).</p>
+            </div>
+            <div class="dp-compare-col dp-compare-col-pro">
+              <h3>AI FinOps &amp; Provider SLA Control Pack ($39 Solo / $79 Team)</h3>
+              <p>Deterministic Python CLI modeling 50% Batch API &amp; caching break-even curves, live provider Statuspage SLA scoring, printable white-label CFO HTML/PDF dossiers, and CI spend gates.</p>
             </div>
           </div>
-          <div class="pill-group">
-            <a class="btn btn-sm" href="../index.html#apify">Explore Apify MCP Actors</a>
-            <a class="btn btn-ghost btn-sm" href="./csv-quick-audit.html">Audit Exported Billing CSVs</a>
+          <div class="dp-compare-actions">
+            <a class="btn btn-primary btn-sm" href="https://allengoldon.github.io/previews/ai-finops-cfo-sla-dossier.html" target="_blank" rel="noopener noreferrer">Preview Printable CFO Dossier</a>
+            <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/ai-finops-provider-sla-control-pack" target="_blank" rel="noopener noreferrer">AI FinOps &amp; SLA Pack ($39 / $79)</a>
+            <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="noopener noreferrer">All-Access Bundle ($99 / $149)</a>
+            <a class="btn btn-ghost btn-sm" href="../index.html#apify">Explore 23 Live Apify MCPs</a>
           </div>
-        </div>
+          <div class="dp-compare-guides">
+            <strong>Interactive Sandboxes &amp; Guides:</strong>
+            <a href="https://allengoldon.github.io/guides/llm-api-pricing-finops-prompt-caching-cfo-guide.html" target="_blank" rel="noopener noreferrer">LLM FinOps &amp; Prompt Caching CFO Guide</a> ·
+            <a href="https://allengoldon.github.io/demos/devsecops-dockerfile-kev-sandbox.html" target="_blank" rel="noopener noreferrer">Dockerfile &amp; KEV Sandbox</a> ·
+            <a href="https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html" target="_blank" rel="noopener noreferrer">CSV Invoice Auditor Sandbox</a> ·
+            <a href="https://allengoldon.github.io/guides/index.html" target="_blank" rel="noopener noreferrer">All 8 Playbooks →</a>
+          </div>
+        </aside>
       </div>
     </section>
   </main>

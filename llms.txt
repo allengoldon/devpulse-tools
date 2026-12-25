@@ -2,8 +2,11 @@
 
 > 100% In-Browser Privacy-First Utility Suite & Chrome Web Store Privacy Hub (CSP connect-src 'none', zero uploads, zero trackers, zero external CDNs).
 
-## Browser Utilities on DevPulse Tools (100% Client-Side)
-- [DevPulse Tools Home](https://allengoldon.github.io/devpulse-tools/): Full portal for 5 in-browser utilities, 24 MCP servers (23 live on Apify & Official MCP Registry), 13 live Gumroad B2B kits, 16 zero-upload GitHub Pages, 2 live Chrome Web Store extensions (v1.0.1 / v0.1.1), and 1 GitHub Marketplace Action.
+## Browser Utilities, Interactive Sandboxes & Playbooks on DevPulse Labs (100% Client-Side)
+- [DevPulse Tools Home](https://allengoldon.github.io/devpulse-tools/): Full portal for 5 in-browser utilities, 24 MCP servers (23 live on Apify & Official MCP Registry), 13 live Gumroad B2B kits, 16 zero-upload GitHub Pages, 2 live Chrome Web Store extensions, and 1 GitHub Marketplace Action.
+- [Interactive DevSecOps Dockerfile & CISA KEV 4-Tier SLA Sandbox](https://allengoldon.github.io/demos/devsecops-dockerfile-kev-sandbox.html): Zero-upload browser Dockerfile linter with OASIS SARIF 2.1.0 download (connect-src 'none').
+- [Interactive Local CSV & Invoice Auditor Sandbox](https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html): Zero-upload browser CSV duplicate, formula-injection, and bank reconciliation sandbox (connect-src 'none').
+- [DevPulse Technical Playbooks Directory (8 Guides)](https://allengoldon.github.io/guides/index.html): Authoritative zero-upload engineering playbooks for DevSecOps, GEO, FinOps, E-Invoicing, MCP SSRF, OpenAPI CI gates, and CSV auditing.
 - [Live White-Label DevSecOps Compliance Dossier Sample](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html): Interactive browser & Print-to-PDF preview of DevSecOps & Vendor KYB Evidence Pack v1.1 (Container SBOM + CISA KEV SLA + 40-Q SOC 2 Bank).
 - [Live White-Label AI Search GEO Agency Audit Report](https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html): Interactive Print-to-PDF preview of AI Search GEO/SEO Agency Delivery Kit ($29/$59).
 - [Live White-Label AI FinOps & Provider SLA CFO Dossier](https://allengoldon.github.io/previews/ai-finops-cfo-sla-dossier.html): Interactive Print-to-PDF preview of AI Engineering FinOps & Provider SLA Control Pack ($39/$79).
@@ -78,5 +81,5 @@
 - [12. DevPulse SaaS SLA & Status Studio](https://allengoldon.github.io/saas-sla-statuspage-studio/): 99.0%-99.999% SLA error-budget calculator, MTTR/MTBF postmortem builder & Statuspage/Slack/PagerDuty webhook validator.
 - [13. DevPulse LLM FinOps Studio](https://allengoldon.github.io/llm-pricing-finops-calculator/): 14-model LLM pricing comparator, Prompt Caching & Batch 50% ROI simulator, and 10K-10M RAG TCO CFO brief exporter.
 - [14. DevPulse E-Invoice Studio](https://allengoldon.github.io/eu-de-jp-einvoice-validator-studio/): EN/DE/JA XRechnung 3.0 & Peppol BIS 3.0 EN 16931 auditor, Leitweg-ID & USt-IdNr DE+9 validator, and JP T+13 auditor.
-- [15. DevPulse MCP Client Sandbox](https://allengoldon.github.io/mcp-client-sandbox-tester/): Interactive MCP JSON-RPC 2.0 request builder, Streamable HTTP curl & IDE config exporter across 18 live Apify MCPs & 24 uvx repos.
+- [15. DevPulse MCP Client Sandbox](https://allengoldon.github.io/mcp-client-sandbox-tester/): Interactive MCP JSON-RPC 2.0 request builder, Streamable HTTP curl & IDE config exporter across 23 live Apify MCPs & 24 uvx repos.
 - [16. DevPulse AI-Ready PR Gate Studio](https://allengoldon.github.io/mcp-github-action-pr-gate-studio/): Browser CI readiness scorer (A+-F) for OpenAPI specs, CSP/HTTP security headers, llms.txt & secret/SSRF snippets with 1-click workflow YAML export.

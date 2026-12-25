@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Local CSV &amp; Invoice Quick Auditor — DevPulse Tools</title>
   <meta name="description" content="Audit CSV invoices and spreadsheets 100% locally in your browser. Detect duplicate rows, missing fields, malformed columns, negative amounts, and outliers, then download a cleaned CSV.">
   <link rel="canonical" href="https://allengoldon.github.io/devpulse-tools/tools/csv-quick-audit.html">
   <link rel="stylesheet" href="../assets/css/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Local CSV & Invoice Quick Auditor","url":"https://allengoldon.github.io/devpulse-tools/tools/csv-quick-audit.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (Web Browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Audit CSV invoices and payout spreadsheets 100% locally in your browser with duplicate detection, missing-cell checks, outlier flagging, and cleaned CSV export."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Local CSV & Invoice Quick Auditor upload spreadsheet files to a remote server?","acceptedAnswer":{"@type":"Answer","text":"No. Files are read locally via the browser FileReader API under Content-Security-Policy connect-src 'none', so zero invoice bytes leave your computer."}},{"@type":"Question","name":"How do I reconcile two bank and invoice CSV files offline with formula-injection protection?","acceptedAnswer":{"@type":"Answer","text":"Try the interactive Local CSV & Invoice Auditor Browser Sandbox or upgrade to Local CSV & Invoice Instant Auditor Pro ($29 Pro / $79 Team) with the Chrome MV3 side-panel extension."}}]}</script>
 </head>
 <body>
   <header class="site-header">
@@ -126,22 +129,37 @@
           </div>
         </div>
 
-        <div class="callout callout-info" style="margin-top: 22px;">
-          <div>
-            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;">
-              <strong>Need side-panel CSV &amp; invoice auditing inside Chrome?</strong>
-              <span class="badge badge-success">Live on Chrome Web Store</span>
+        <aside class="dp-compare-strip" aria-label="Free Browser CSV Quick Auditor vs Local CSV Auditor Pro">
+          <div class="dp-compare-head">
+            <span class="dp-compare-kicker">Free Quick Auditor vs. Pro Offline Reconciliation &amp; Chrome MV3 Extension</span>
+            <span class="dp-compare-anchor">One-time purchase · Zero cloud upload · All-Access Bundle $99 Solo / $149 Agency</span>
+          </div>
+          <div class="dp-compare-grid">
+            <div class="dp-compare-col">
+              <h3>Free Browser Tool ($0 · Right Here)</h3>
+              <p>Single-CSV duplicate, missing-field, column-shift, and Tukey outlier checks with cleaned CSV export locally (<code>connect-src 'none'</code>).</p>
             </div>
-            <div class="field-hint">
-              Install <strong>Local CSV &amp; Invoice Instant Auditor</strong> directly from Chrome Web Store for
-              offline side-panel workflows, instant duplicate/outlier checks, and zero server uploads.
+            <div class="dp-compare-col dp-compare-col-pro">
+              <h3>Local CSV &amp; Invoice Auditor Pro ($29 Pro / $79 Team)</h3>
+              <p>Unlimited dual-file bank/payout reconciliation, spreadsheet formula-injection firewall (<code>= + - @</code>), Chrome MV3 side-panel batch exports, and printable white-label audit ledgers.</p>
             </div>
           </div>
-          <div class="pill-group">
-            <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff" target="_blank" rel="noopener noreferrer">Install · Live on Chrome Web Store</a>
+          <div class="dp-compare-actions">
+            <a class="btn btn-primary btn-sm" href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="noopener noreferrer">Get CSV Auditor Pro ($29 / $79)</a>
+            <a class="btn btn-sm" href="https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html" target="_blank" rel="noopener noreferrer">Preview Printable Audit Ledger</a>
+            <a class="btn btn-sm" href="https://chromewebstore.google.com/detail/oihceabclgljfcekfmjddbachfbaefff" target="_blank" rel="noopener noreferrer">Install · Live on Chrome Web Store</a>
+            <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="noopener noreferrer">All-Access Bundle ($99 / $149)</a>
             <a class="btn btn-ghost btn-sm" href="../privacy/local-csv-invoice-auditor.html">Privacy Policy</a>
           </div>
-        </div>
+          <div class="dp-compare-guides">
+            <strong>Interactive Sandboxes &amp; Guides:</strong>
+            <a href="https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html" target="_blank" rel="noopener noreferrer">Dual-CSV &amp; Formula Sandbox</a> ·
+            <a href="https://allengoldon.github.io/demos/devsecops-dockerfile-kev-sandbox.html" target="_blank" rel="noopener noreferrer">Dockerfile &amp; KEV Sandbox</a> ·
+            <a href="https://allengoldon.github.io/guides/local-csv-invoice-reconciliation-zero-upload-guide.html" target="_blank" rel="noopener noreferrer">Zero-Upload CSV Reconciliation Guide</a> ·
+            <a href="https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html" target="_blank" rel="noopener noreferrer">EU/JP E-Invoice Guide</a> ·
+            <a href="https://allengoldon.github.io/guides/index.html" target="_blank" rel="noopener noreferrer">All 8 Playbooks →</a>
+          </div>
+        </aside>
       </div>
     </section>
   </main>
