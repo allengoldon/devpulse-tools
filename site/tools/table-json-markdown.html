@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'self'; form-action 'self'">
   <title>CSV, TSV, JSON &amp; GFM Markdown Table Converter — DevPulse Tools</title>
   <meta name="description" content="Convert and format CSV, TSV, JSON, and GitHub-Flavored Markdown tables bidirectionally inside your browser with zero uploads.">
   <link rel="canonical" href="https://allengoldon.github.io/devpulse-tools/tools/table-json-markdown.html">
   <link rel="stylesheet" href="../assets/css/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Table / JSON / Markdown Converter","url":"https://allengoldon.github.io/devpulse-tools/tools/table-json-markdown.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Bidirectional RFC 4180 CSV, TSV, JSON array, and GitHub-Flavored Markdown table converter running 100% offline in your browser."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are pasted tables or JSON arrays transmitted over the network?","acceptedAnswer":{"@type":"Answer","text":"No. Conversion executes locally in your browser tab under Content-Security-Policy connect-src 'none'."}},{"@type":"Question","name":"How can I clip complex HTML tables with colspan/rowspan straight from live web pages?","acceptedAnswer":{"@type":"Answer","text":"Install our live Web Table & Docs Clipper Chrome MV3 extension (EN/JA/DE) or unlock unlimited batch multi-table packaging with Web Table & Docs Clipper Pro ($19 Personal / $49 Team)."}}]}</script>
 </head>
 <body>
   <header class="site-header">
@@ -117,19 +120,36 @@
           <div id="tbl-preview" class="table-wrap"></div>
         </div>
 
-        <div class="callout callout-info" style="margin-top: 22px;">
-          <div>
-            <strong>Clip HTML tables directly from any webpage in one click</strong>
-            <div class="field-hint">
-              Install our live <strong>Web Table &amp; Docs Clipper</strong> Chrome extension (EN / JA / DE) to extract
-              HTML tables into clean GFM Markdown, Excel-safe UTF-8 CSV, or JSON locally using active-tab permissions only.
+        <aside class="dp-compare-strip" aria-label="Free Table Converter vs Web Table and Docs Clipper Pro">
+          <div class="dp-compare-head">
+            <span class="dp-compare-kicker">Free Browser Converter vs. 1-Click Chrome Table Clipper Pro</span>
+            <span class="dp-compare-anchor">One-time purchase · Active-tab MV3 only · All-Access Bundle $99 Solo / $149 Agency</span>
+          </div>
+          <div class="dp-compare-grid">
+            <div class="dp-compare-col">
+              <h3>Free Browser Tool ($0 · Right Here)</h3>
+              <p>Paste-based CSV, TSV, JSON, and GFM Markdown formatting with transpose and alignment locally (<code>connect-src 'none'</code>).</p>
+            </div>
+            <div class="dp-compare-col dp-compare-col-pro">
+              <h3>Web Table &amp; Docs Clipper Pro ($19 Personal / $49 Team)</h3>
+              <p>1-click Chrome MV3 extraction of multi-table web pages (<code>colspan</code>/<code>rowspan</code>) and technical articles directly into deduplicated JSON, GFM Markdown, and Excel-safe UTF-8 BOM CSV (EN/JA/DE).</p>
             </div>
           </div>
-          <div class="pill-group">
+          <div class="dp-compare-actions">
             <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/iabcpmmggiiejbmjjgjikamngcgpbdko" target="_blank" rel="noopener noreferrer">Install · Live on Chrome Web Store</a>
+            <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/web-table-docs-clipper-pro" target="_blank" rel="noopener noreferrer">Table Clipper Pro ($19 / $49)</a>
+            <a class="btn btn-sm" href="https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html" target="_blank" rel="noopener noreferrer">Preview White-Label Report</a>
+            <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="noopener noreferrer">All-Access Bundle ($99 / $149)</a>
             <a class="btn btn-ghost btn-sm" href="../privacy/web-table-docs-clipper.html">Privacy Policy</a>
           </div>
-        </div>
+          <div class="dp-compare-guides">
+            <strong>Interactive Sandboxes &amp; Guides:</strong>
+            <a href="https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html" target="_blank" rel="noopener noreferrer">CSV Invoice Auditor Sandbox</a> ·
+            <a href="https://allengoldon.github.io/demos/devsecops-dockerfile-kev-sandbox.html" target="_blank" rel="noopener noreferrer">Dockerfile &amp; KEV Sandbox</a> ·
+            <a href="https://allengoldon.github.io/guides/local-csv-invoice-reconciliation-zero-upload-guide.html" target="_blank" rel="noopener noreferrer">Zero-Upload CSV Guide</a> ·
+            <a href="https://allengoldon.github.io/guides/index.html" target="_blank" rel="noopener noreferrer">All 8 Playbooks →</a>
+          </div>
+        </aside>
       </div>
     </section>
   </main>

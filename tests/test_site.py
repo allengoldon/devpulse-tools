@@ -407,6 +407,24 @@ class DevPulseSiteTests(unittest.TestCase):
         self.assertIn("https://github.com/TensorBlock/awesome-mcp-servers", index_html)
         self.assertIn("https://github.com/toolsdk-ai/toolsdk-mcp-registry", index_html)
         self.assertIn("21 merged directory PRs", index_html)
+        self.assertIn("23 Live Apify", index_html)
+        self.assertNotIn("18 Live Apify", index_html)
+        self.assertNotIn("18 live Pay-Per-Event", index_html)
+        self.assertIn("https://allengoldon.github.io/demos/devsecops-dockerfile-kev-sandbox.html", index_html)
+        self.assertIn("https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html", index_html)
+        self.assertIn("https://allengoldon.github.io/guides/index.html", index_html)
+        self.assertIn("connect-src 'none'", index_html)
+        self.assertIn('"@type":"SoftwareApplication"', index_html)
+        self.assertIn('"@type":"FAQPage"', index_html)
+
+        for tool_html_path in sorted((SITE_DIR / "tools").glob("*.html")):
+            tool_html = tool_html_path.read_text(encoding="utf-8")
+            self.assertIn("dp-compare-strip", tool_html, f"Missing compare strip in {tool_html_path.name}")
+            self.assertIn("connect-src 'none'", tool_html, f"Missing connect-src none CSP in {tool_html_path.name}")
+            self.assertIn('"@type":"SoftwareApplication"', tool_html, f"Missing SoftwareApplication LD in {tool_html_path.name}")
+            self.assertIn('"@type":"FAQPage"', tool_html, f"Missing FAQPage LD in {tool_html_path.name}")
+            self.assertIn("https://havsoul.gumroad.com/l/devpulse-all-access-bundle", tool_html)
+            self.assertIn("https://allengoldon.github.io/guides/index.html", tool_html)
 
     def test_jsc_core_logic_suite(self) -> None:
         self.assertTrue(JSC_BIN.is_file(), f"macOS JavaScriptCore binary missing at {JSC_BIN}")

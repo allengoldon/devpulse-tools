@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Cron Expression Explainer &amp; Live Regex Lab — DevPulse Tools</title>
   <meta name="description" content="Parse 5-field POSIX cron schedules into plain English with next 5 execution timestamps and test regular expressions with live match highlighting and capture group inspection locally.">
   <link rel="canonical" href="https://allengoldon.github.io/devpulse-tools/tools/cron-regex-lab.html">
   <link rel="stylesheet" href="../assets/css/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cron Expression Explainer & Live Regex Lab","url":"https://allengoldon.github.io/devpulse-tools/tools/cron-regex-lab.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"100% client-side 5-field POSIX Cron schedule decoder and ECMAScript regular expression debugger with live capture-group inspection."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Cron & Regex Lab send log snippets or regex patterns to any server?","acceptedAnswer":{"@type":"Answer","text":"No. Every cron schedule preview and regex match executes strictly inside your local browser engine under Content-Security-Policy connect-src 'none'."}},{"@type":"Question","name":"How can I automate scheduled uptime, security, and invoice guardrails without recurring SaaS fees?","acceptedAnswer":{"@type":"Answer","text":"Use OpsGuard Automation Pack ($29/$49/$79) for hardened n8n/Make schedules, or DevSecOps Evidence Pack ($29/$59) and our free GitHub Marketplace PR Gate for CI automation."}}]}</script>
 </head>
 <body>
   <header class="site-header">
@@ -133,6 +136,37 @@
             </table>
           </div>
         </div>
+
+        <aside class="dp-compare-strip" aria-label="Free Cron and Regex Lab vs OpsGuard and DevSecOps Packs">
+          <div class="dp-compare-head">
+            <span class="dp-compare-kicker">Free Cron &amp; Regex Lab vs. Production OpsGuard &amp; DevSecOps Kits</span>
+            <span class="dp-compare-anchor">One-time purchase · Zero recurring SaaS · All-Access Bundle $99 Solo / $149 Agency</span>
+          </div>
+          <div class="dp-compare-grid">
+            <div class="dp-compare-col">
+              <h3>Free Browser Tool ($0 · Right Here)</h3>
+              <p>Instant 5-field POSIX cron decoding and ECMAScript regex match/capture testing locally with zero data uploads (<code>connect-src 'none'</code>).</p>
+            </div>
+            <div class="dp-compare-col dp-compare-col-pro">
+              <h3>OpsGuard ($29/$49/$79) &amp; DevSecOps Evidence Pack ($29 / $59)</h3>
+              <p>Production-hardened scheduled n8n/Make guardrails (anti-flap SSL/uptime, payout reconciliation, PII scrubbing) plus CI Dockerfile/KEV auditing and printable SOC 2 evidence dossiers.</p>
+            </div>
+          </div>
+          <div class="dp-compare-actions">
+            <a class="btn btn-primary btn-sm" href="https://allengoldon.github.io/previews/devsecops-compliance-dossier.html" target="_blank" rel="noopener noreferrer">Preview Printable DevSecOps Dossier</a>
+            <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/opsguard-automation-pack" target="_blank" rel="noopener noreferrer">OpsGuard Pack ($29 / $49 / $79)</a>
+            <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/devsecops-evidence-pack" target="_blank" rel="noopener noreferrer">DevSecOps Pack ($29 / $59)</a>
+            <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="noopener noreferrer">All-Access Bundle ($99 / $149)</a>
+          </div>
+          <div class="dp-compare-guides">
+            <strong>Interactive Sandboxes &amp; Guides:</strong>
+            <a href="https://allengoldon.github.io/demos/devsecops-dockerfile-kev-sandbox.html" target="_blank" rel="noopener noreferrer">Dockerfile &amp; CISA KEV Sandbox</a> ·
+            <a href="https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html" target="_blank" rel="noopener noreferrer">CSV Invoice Auditor Sandbox</a> ·
+            <a href="https://allengoldon.github.io/guides/cisa-kev-sbom-soc2-compliance-playbook.html" target="_blank" rel="noopener noreferrer">CISA KEV &amp; SOC 2 Playbook</a> ·
+            <a href="https://allengoldon.github.io/guides/github-actions-sarif-openapi-dockerfile-pr-gate-guide.html" target="_blank" rel="noopener noreferrer">GitHub Actions PR Gate Guide</a> ·
+            <a href="https://allengoldon.github.io/guides/index.html" target="_blank" rel="noopener noreferrer">All 8 Playbooks →</a>
+          </div>
+        </aside>
       </div>
     </section>
   </main>

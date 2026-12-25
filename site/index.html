@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'self'; form-action 'self'">
   <title>DevPulse Tools — 100% In-Browser Privacy-First Utility Suite</title>
   <meta name="description" content="Zero-upload browser utilities for cross-border e-commerce margin &amp; VAT modeling, LLM token &amp; AI API cost estimation, CSV/JSON/Markdown conversion, local invoice CSV auditing, and Cron/Regex debugging.">
   <link rel="canonical" href="https://allengoldon.github.io/devpulse-tools/">
   <link rel="stylesheet" href="./assets/css/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DevPulse Tools","url":"https://allengoldon.github.io/devpulse-tools/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (Web Browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"100% in-browser privacy-first utilities for e-commerce margin & VAT, LLM token & AI API cost estimation, table/JSON/Markdown conversion, local CSV invoice auditing, and Cron/Regex debugging."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do DevPulse Tools utilities upload CSV invoices, prompts, or margin sheets to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Every calculator, converter, and CSV auditor runs 100% client-side in browser memory under a strict Content-Security-Policy connect-src 'none' policy with zero external trackers or CDNs."}},{"@type":"Question","name":"What commercial kits and sandboxes pair with DevPulse Tools?","acceptedAnswer":{"@type":"Answer","text":"You can test our zero-upload Dockerfile & KEV and CSV Invoice interactive sandboxes, read 8 engineering playbooks, install 2 Chrome Web Store extensions, or license standalone one-time B2B kits ($19-$49) or the All-Access Bundle ($99 Solo / $149 Agency)."}}]}</script>
 </head>
 <body>
   <header class="site-header">
@@ -43,10 +46,11 @@
           Sensitive invoices, cost sheets, tables, and expressions never leave your device.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://allengoldon.github.io/previews/devsecops-compliance-dossier.html" target="_blank" rel="noopener noreferrer">Preview White-Label DevSecOps Dossier</a>
+          <a class="btn btn-primary" href="https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html" target="_blank" rel="noopener noreferrer">CSV Invoice Auditor Sandbox</a>
+          <a class="btn" href="https://allengoldon.github.io/demos/devsecops-dockerfile-kev-sandbox.html" target="_blank" rel="noopener noreferrer">Dockerfile &amp; KEV Sandbox</a>
+          <a class="btn" href="https://allengoldon.github.io/guides/index.html" target="_blank" rel="noopener noreferrer">8 Technical Playbooks</a>
+          <a class="btn" href="https://allengoldon.github.io/previews/devsecops-compliance-dossier.html" target="_blank" rel="noopener noreferrer">Preview White-Label Dossier</a>
           <a class="btn" href="https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate" target="_blank" rel="noopener noreferrer">GitHub Marketplace PR Gate</a>
-          <a class="btn" href="./tools/llm-token-cost-calculator.html">Estimate LLM API Cost</a>
-          <a class="btn" href="./tools/csv-quick-audit.html">Audit a CSV Locally</a>
           <a class="btn" href="#tools">Explore All Tools</a>
         </div>
 
@@ -189,10 +193,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>24 Zero-Clone <code>uvx</code> MCP Servers (18 Live on Apify Store &amp; 21 Merged External Directory Listings)</h2>
-            <p>All 24 <code>v0.1.0</code> Python stdlib MCP servers include 21 merged directory PRs (13 in <a href="https://github.com/TensorBlock/awesome-mcp-servers" target="_blank" rel="noopener noreferrer">TensorBlock/awesome-mcp-servers</a> + 8 in <a href="https://github.com/toolsdk-ai/toolsdk-mcp-registry" target="_blank" rel="noopener noreferrer">toolsdk-ai/toolsdk-mcp-registry</a>) and run via <code>uvx --from git+https://github.com/allengoldon/...</code> — with <strong>18 live Pay-Per-Event Apify Store Actors</strong>.</p>
+            <h2>24 Zero-Clone <code>uvx</code> MCP Servers (23 Live on Apify Store &amp; 21 Merged External Directory Listings)</h2>
+            <p>All 24 <code>v0.1.0</code> Python stdlib MCP servers include 21 merged directory PRs (13 in <a href="https://github.com/TensorBlock/awesome-mcp-servers" target="_blank" rel="noopener noreferrer">TensorBlock/awesome-mcp-servers</a> + 8 in <a href="https://github.com/toolsdk-ai/toolsdk-mcp-registry" target="_blank" rel="noopener noreferrer">toolsdk-ai/toolsdk-mcp-registry</a>) and run via <code>uvx --from git+https://github.com/allengoldon/...</code> — with <strong>23 live Pay-Per-Event Apify Store &amp; Official MCP Registry Actors</strong>.</p>
           </div>
-          <a class="badge badge-success" href="https://apify.com/devpulse_labs" target="_blank" rel="noopener noreferrer">18 Live Apify · 24 MCPs</a>
+          <a class="badge badge-success" href="https://apify.com/devpulse_labs" target="_blank" rel="noopener noreferrer">23 Live Apify · 24 MCPs</a>
         </div>
 
         <div class="grid-3">
@@ -308,6 +312,10 @@
               plus our Unified B2B Audit Runner CLI and All-23 Live Apify MCP Enterprise Bridge.
             </p>
             <div class="field-hint">
+              <strong>2 Interactive Zero-Upload Browser Sandboxes &amp; 8 Technical Playbooks:</strong>
+              <a href="https://allengoldon.github.io/demos/devsecops-dockerfile-kev-sandbox.html" target="_blank" rel="noopener noreferrer">DevSecOps Dockerfile &amp; KEV Sandbox (SARIF 2.1.0)</a> ·
+              <a href="https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html" target="_blank" rel="noopener noreferrer">Local CSV &amp; Invoice Auditor Sandbox</a> ·
+              <a href="https://allengoldon.github.io/guides/index.html" target="_blank" rel="noopener noreferrer">All 8 Technical Playbooks (DevSecOps, FinOps, GEO, MCP, E-Invoice, CSV)</a><br>
               <strong>5 Live Interactive White-Label B2B Deliverable Previews (Print-to-PDF Ready):</strong>
               <a href="https://allengoldon.github.io/previews/devsecops-compliance-dossier.html" target="_blank" rel="noopener noreferrer">DevSecOps &amp; SOC 2 Dossier</a> ·
               <a href="https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html" target="_blank" rel="noopener noreferrer">AI Search GEO Agency Report</a> ·

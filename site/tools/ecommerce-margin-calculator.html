@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Cross-Border E-Commerce Landed Cost, Margin &amp; VAT/Tariff Calculator — DevPulse Tools</title>
   <meta name="description" content="Free 100% in-browser cross-border e-commerce margin calculator with US Amazon FBA, EU Germany 19% VAT, UK 20% VAT, Japan 10% consumption tax, and Shopify presets in EN, JA, and DE.">
   <link rel="canonical" href="https://allengoldon.github.io/devpulse-tools/tools/ecommerce-margin-calculator.html">
   <link rel="stylesheet" href="../assets/css/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cross-Border E-Commerce Margin & VAT Calculator","url":"https://allengoldon.github.io/devpulse-tools/tools/ecommerce-margin-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (Web Browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"100% in-browser cross-border landed cost, customs tariff, VAT/JCT, marketplace fee, ACOS, ROI, and break-even ROAS calculator in EN, JA, and DE."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this e-commerce margin calculator upload unit costs or supplier prices?","acceptedAnswer":{"@type":"Answer","text":"No. All FOB/CIF tariff, VAT/JCT, and break-even ROAS formulas run strictly inside your browser with Content-Security-Policy connect-src 'none'."}},{"@type":"Question","name":"How can cross-border sellers audit EU XRechnung and Japan Qualified Invoices offline?","acceptedAnswer":{"@type":"Answer","text":"Use our free EU/DE & JP E-Invoice Compliance Studio or license the EU XRechnung & Japan Qualified Invoice Automation Kit ($39 Solo / $79 Team) for batch Python CLI audits and printable ledgers."}}]}</script>
 </head>
 <body>
   <header class="site-header">
@@ -204,13 +207,36 @@
           rel="sponsored noopener noreferrer" links. Do not add placeholder or unverified URLs.
         -->
 
-        <div class="callout" style="margin-top: 22px;">
-          <div>
-            <strong>Auditing exported marketplace settlement CSVs?</strong>
-            <div class="field-hint">Check payout files locally for duplicates, missing rows, and negative/outlier charges.</div>
+        <aside class="dp-compare-strip" aria-label="Free Margin Calculator vs EU/JP E-Invoice and CSV Auditor Kits">
+          <div class="dp-compare-head">
+            <span class="dp-compare-kicker">Free Margin Calculator vs. Cross-Border E-Invoice &amp; Settlement Audit Kits</span>
+            <span class="dp-compare-anchor">One-time purchase · Zero recurring SaaS · All-Access Bundle $99 Solo / $149 Agency</span>
           </div>
-          <a class="btn btn-sm" href="./csv-quick-audit.html">Open Local CSV Auditor</a>
-        </div>
+          <div class="dp-compare-grid">
+            <div class="dp-compare-col">
+              <h3>Free Browser Tool ($0 · Right Here)</h3>
+              <p>Real-time EN/JA/DE unit landed cost, customs duty, VAT/JCT, ACOS, ROI, and break-even ROAS modeling with CSV export locally (<code>connect-src 'none'</code>).</p>
+            </div>
+            <div class="dp-compare-col dp-compare-col-pro">
+              <h3>EU/JP E-Invoice Kit ($39 / $79) &amp; CSV Auditor Pro ($29 / $79)</h3>
+              <p>Batch Python CLI for Germany EN 16931 XRechnung &amp; Japan T-Number compliance, bank/marketplace settlement CSV duplicate detection, and printable white-label audit ledgers.</p>
+            </div>
+          </div>
+          <div class="dp-compare-actions">
+            <a class="btn btn-primary btn-sm" href="https://allengoldon.github.io/previews/eu-xrechnung-jp-einvoice-audit.html" target="_blank" rel="noopener noreferrer">Preview Printable E-Invoice Ledger</a>
+            <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/eu-xrechnung-japan-einvoice-compliance-pack" target="_blank" rel="noopener noreferrer">EU/JP E-Invoice Kit ($39 / $79)</a>
+            <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/local-csv-invoice-auditor-pro" target="_blank" rel="noopener noreferrer">CSV Auditor Pro ($29 / $79)</a>
+            <a class="btn btn-sm" href="https://havsoul.gumroad.com/l/devpulse-all-access-bundle" target="_blank" rel="noopener noreferrer">All-Access Bundle ($99 / $149)</a>
+            <a class="btn btn-ghost btn-sm" href="./csv-quick-audit.html">Audit Settlement CSV</a>
+          </div>
+          <div class="dp-compare-guides">
+            <strong>Interactive Sandboxes &amp; Guides:</strong>
+            <a href="https://allengoldon.github.io/demos/local-csv-invoice-auditor-sandbox.html" target="_blank" rel="noopener noreferrer">CSV Invoice Auditor Sandbox</a> ·
+            <a href="https://allengoldon.github.io/guides/germany-xrechnung-en16931-japan-qualified-invoice-guide.html" target="_blank" rel="noopener noreferrer">Germany XRechnung &amp; Japan T-Number Guide</a> ·
+            <a href="https://allengoldon.github.io/guides/local-csv-invoice-reconciliation-zero-upload-guide.html" target="_blank" rel="noopener noreferrer">Zero-Upload CSV Reconciliation Guide</a> ·
+            <a href="https://allengoldon.github.io/guides/index.html" target="_blank" rel="noopener noreferrer">All 8 Playbooks →</a>
+          </div>
+        </aside>
       </div>
     </section>
   </main>
